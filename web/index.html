@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pact. Stake behind your word.</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Pact%20hourglass%20stake%20logo%22%3E%20%20%3Ctitle%3EPact%3C%2Ftitle%3E%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%234A0E18%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%20%20%20%3Cpath%20d%3D%22M14%208h36%22%2F%3E%20%20%20%20%3Cpath%20d%3D%22M14%2056h36%22%2F%3E%20%20%20%20%3Cpath%20d%3D%22M18%208c0%2010%207%2015%2014%2024%207-9%2014-14%2014-24%22%2F%3E%20%20%20%20%3Cpath%20d%3D%22M18%2056c0-10%207-15%2014-24%207%209%2014%2014%2014%2024%22%2F%3E%20%20%3C%2Fg%3E%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2220%22%20r%3D%225%22%20fill%3D%22%23C46A7A%22%2F%3E%20%20%3Cpath%20d%3D%22M23%2052c3-4%206-6%209-6s6%202%209%206z%22%20fill%3D%22%23C46A7A%22%2F%3E%3C%2Fsvg%3E">
 <meta name="description" content="Stake testnet MON behind a goal. Your arbiter verifies. You earn it back, or it burns.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&display=swap" rel="stylesheet">
@@ -13,10 +14,10 @@
 body{font-family:Satoshi,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#E7E0FF 0,transparent 60%),var(--ivory);color:var(--ink);font-weight:300;line-height:1.55}
 main{max-width:760px;margin:0 auto;padding:28px 20px 72px}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{font-size:30px;letter-spacing:.18em;font-weight:300}
+.logo{display:flex;align-items:center;gap:10px;font-size:30px;letter-spacing:.18em;font-weight:300}.logo svg{width:34px;height:34px;flex:none}.heromark{width:72px;height:72px;margin-top:56px}.heromark svg{width:100%;height:100%}footer .logo{font-size:20px;margin-bottom:10px}footer .logo svg{width:24px;height:24px}
 .logo b{color:var(--violet);font-weight:500}
 .pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted);background:#fff}
-h1{font-size:clamp(42px,9vw,76px);line-height:1.02;font-weight:300;margin:64px 0 18px;letter-spacing:-.02em}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.02;font-weight:300;margin:26px 0 18px;letter-spacing:-.02em}
 h1 em{font-style:normal;color:var(--violet)}
 .sub{font-size:19px;color:var(--muted);max-width:560px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:44px 0}
@@ -79,7 +80,17 @@ h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-sp
 <body>
 <main>
 <nav>
-  <div class="logo">PACT<b>.</b></div>
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <title>Pact</title>
+  <g fill="none" stroke="#4A0E18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 8h36"/>
+    <path d="M14 56h36"/>
+    <path d="M18 8c0 10 7 15 14 24 7-9 14-14 14-24"/>
+    <path d="M18 56c0-10 7-15 14-24 7 9 14 14 14 24"/>
+  </g>
+  <circle cx="32" cy="20" r="5" fill="#C46A7A"/>
+  <path d="M23 52c3-4 6-6 9-6s6 2 9 6z" fill="#C46A7A"/>
+</svg><span>PACT<b>.</b></span></div>
   <div class="pill">Monad testnet · stake cap 1 MON</div>
 </nav>
 <nav class="tabs" aria-label="Pact screens">
@@ -87,6 +98,17 @@ h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-sp
 </nav>
 <div class="screen" id="screen-landing" data-screen="landing">
 <!-- Landing section 1 hero -->
+<div class="heromark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <title>Pact</title>
+  <g fill="none" stroke="#4A0E18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 8h36"/>
+    <path d="M14 56h36"/>
+    <path d="M18 8c0 10 7 15 14 24 7-9 14-14 14-24"/>
+    <path d="M18 56c0-10 7-15 14-24 7 9 14 14 14 24"/>
+  </g>
+  <circle cx="32" cy="20" r="5" fill="#C46A7A"/>
+  <path d="M23 52c3-4 6-6 9-6s6 2 9 6z" fill="#C46A7A"/>
+</svg></div>
 
 <h1>Stake behind<br>your <em>word.</em></h1>
 <p class="sub">Lock testnet MON behind a goal. Submit evidence, your arbiter sets your refund share, a backup arbiter covers silence or disputes. Earn back your share. The rest burns, in public.</p>
@@ -204,6 +226,17 @@ h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-sp
 
 </div>
 <footer>
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <title>Pact</title>
+  <g fill="none" stroke="#4A0E18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 8h36"/>
+    <path d="M14 56h36"/>
+    <path d="M18 8c0 10 7 15 14 24 7-9 14-14 14-24"/>
+    <path d="M18 56c0-10 7-15 14-24 7 9 14 14 14 24"/>
+  </g>
+  <circle cx="32" cy="20" r="5" fill="#C46A7A"/>
+  <path d="M23 52c3-4 6-6 9-6s6 2 9 6z" fill="#C46A7A"/>
+</svg><span>PACT<b>.</b></span></div>
   Pact is a testnet MVP. No admin key, no upgrade proxy, arbiter can never take funds.
   Contract <a id="contractLink" target="_blank" rel="noopener"></a> ·
   Need test MON? <a href="https://faucet.monad.xyz" target="_blank" rel="noopener">Official faucet</a> ·

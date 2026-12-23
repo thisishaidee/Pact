@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pact hourglass stake logo">
+  <title>Pact</title>
+  <g fill="none" stroke="#4A0E18" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 8h36"/>
+    <path d="M14 56h36"/>
+    <path d="M18 8c0 10 7 15 14 24 7-9 14-14 14-24"/>
+    <path d="M18 56c0-10 7-15 14-24 7 9 14 14 14 24"/>
+  </g>
+  <circle cx="32" cy="20" r="5" fill="#C46A7A"/>
+  <path d="M23 52c3-4 6-6 9-6s6 2 9 6z" fill="#C46A7A"/>
+</svg>

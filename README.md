@@ -1,5 +1,9 @@
 # Pact
 
+<p align="center"><img src="assets/logo.svg" alt="Pact hourglass stake logo" width="96"></p>
+
+<p align="center"><strong>PACT.</strong> Hourglass Stake: time running, coin at risk.</p>
+
 Stake behind your word.
 
 Pact is an on chain commitment app on Monad testnet. Stake testnet MON behind a personal goal, name an arbiter and a backup arbiter, submit evidence, and share the public pact page. The arbiter sets a refund percent against your evidence. You earn that share back, the rest burns. If the arbiter is silent or unfair, the backup arbiter gives the final word.
