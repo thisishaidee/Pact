@@ -6,7 +6,7 @@
     "@nomicfoundation/hardhat-network-helpers": "^1.1.2",
     "chai": "^4.5.0",
     "ethers": "^6.18.0",
-    "hardhat": "2.30.0"
+    "hardhat": "2.28.6"
   },
   "name": "pact",
   "private": true,
@@ -17,6 +17,6 @@
   },
   "version": "0.1.0",
   "engines": {
-    "node": ">=22"
+    "node": ">=20"
   }
 }
