@@ -10,8 +10,12 @@ contract ReentrantOwner {
 
     constructor(Pact _pact) { pact = _pact; }
 
-    function create(bytes32 goalHash, uint64 deadline, address arbiter) external payable {
-        id = pact.createPact{value: msg.value}(goalHash, deadline, arbiter);
+    function create(bytes32 goalHash, uint64 deadline, address arbiter, address backup) external payable {
+        id = pact.createPact{value: msg.value}(goalHash, deadline, arbiter, backup);
+    }
+
+    function evidence(bytes32 evidenceHash, string calldata uri) external {
+        pact.submitEvidence(id, evidenceHash, uri);
     }
 
     function withdraw() external { pact.withdraw(id); }

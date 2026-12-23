@@ -71,21 +71,21 @@ footer a{color:var(--violet)}
 </nav>
 
 <h1>Stake behind<br>your <em>word.</em></h1>
-<p class="sub">Lock testnet MON behind a goal. A person you trust verifies the outcome. Succeed and you earn it back. Fail and it burns, in public.</p>
+<p class="sub">Lock testnet MON behind a goal. Submit evidence, your arbiter sets your refund share, a backup arbiter covers silence or disputes. Earn back your share. The rest burns, in public.</p>
 <div class="cta">
   <a href="#app">Create your pact</a>
-  <a class="ghost" href="?id=1&goal=Pact%20genesis%20commitment">See the live genesis pact</a>
+  <a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment">See the live genesis pact</a>
 </div>
 
 <div class="steps">
-  <div class="step"><span>01</span><h3>Make the pact</h3><p>Goal, deadline, stake, and one arbiter who is not you.</p></div>
-  <div class="step"><span>02</span><h3>Share the page</h3><p>Your pact gets a public link with a live countdown.</p></div>
-  <div class="step"><span>03</span><h3>Earn or burn</h3><p>Verified means withdraw. Rejected or expired means burn.</p></div>
+  <div class="step"><span>01</span><h3>Make the pact</h3><p>Goal, deadline, stake, an arbiter and a backup arbiter. Neither can be you.</p></div>
+  <div class="step"><span>02</span><h3>Submit evidence</h3><p>Pin your proof link on chain before the deadline. No evidence, no verdict.</p></div>
+  <div class="step"><span>03</span><h3>Earn your share</h3><p>Arbiter sets a refund percent against your evidence. Dispute to the backup if unfair. The rest burns.</p></div>
 </div>
 
 <section class="proof" aria-label="Live proof">
   <div class="tag">Live on Monad testnet · proof, not a mockup</div>
-  <h2>Genesis pact: Pact genesis commitment</h2>
+  <h2>Genesis pact: Pact v2 genesis commitment</h2>
   <p>Read straight from the contract when this page loads. If the chain says it, this card shows it.</p>
   <div class="meta">
     <div><span>Stake locked</span><b id="proofStake">Reading chain…</b></div>
@@ -94,12 +94,12 @@ footer a{color:var(--violet)}
     <div><span>Pacts created</span><b id="proofCount">Reading chain…</b></div>
   </div>
   <div style="margin-top:18px"><span style="color:#B9ACF2;font-size:12px;letter-spacing:.1em">TIME LEFT</span><div class="count" id="proofCountdown">…</div></div>
-  <div class="cta"><a href="?id=1&goal=Pact%20genesis%20commitment">Open genesis pact</a></div>
+  <div class="cta"><a href="?id=1&goal=Pact%20v2%20genesis%20commitment">Open genesis pact</a></div>
 </section>
 
 <div class="safety">
   <div><h3>Testnet only</h3><p>Test MON has no value and stake is capped at 1 MON in the contract. Never stake real funds here.</p></div>
-  <div><h3>Built to be checked</h3><p>No admin key, no upgrade proxy. The arbiter can verify or reject, but can never take your stake.</p></div>
+  <div><h3>Built to be checked</h3><p>No admin key, no upgrade proxy. Arbiters can never take your stake. Backup arbiter, evidence bound verdicts, partial refunds, dispute window.</p></div>
 </div>
 
 <section class="card" id="sharedCard" hidden>
@@ -112,14 +112,23 @@ footer a{color:var(--violet)}
       <div><span>State</span><b id="sharedState"></b></div>
       <div><span>Owner</span><span id="sharedOwner" style="text-transform:none;letter-spacing:0"></span></div>
       <div><span>Arbiter</span><span id="sharedArbiter" style="text-transform:none;letter-spacing:0"></span></div>
+      <div><span>Backup arbiter</span><span id="sharedBackup" style="text-transform:none;letter-spacing:0"></span></div>
+      <div><span>Refund percent</span><b id="sharedRefund"></b></div>
+      <div><span>Evidence</span><span id="sharedEvidence" style="text-transform:none;letter-spacing:0"></span></div>
     </div>
     <div style="margin-top:18px"><span style="color:var(--muted);font-size:12px;letter-spacing:.1em">TIME LEFT</span><div class="count" id="countdown">…</div></div>
   </div>
+  <label for="evidenceUri">Evidence link, owner submits before deadline</label>
+  <input id="evidenceUri" placeholder="https://…" autocomplete="off" spellcheck="false">
+  <label for="refundPct">Refund percent, arbiter verdict 0 to 100</label>
+  <input id="refundPct" type="number" min="0" max="100" step="1" value="100">
   <div class="actions">
-    <button class="violet" id="verifyBtn">Arbiter: verify</button>
-    <button class="ghost" id="rejectBtn">Arbiter: reject</button>
-    <button id="withdrawBtn">Owner: withdraw</button>
-    <button class="ghost" id="burnBtn">Burn</button>
+    <button class="violet" id="evidenceBtn">Owner: submit evidence</button>
+    <button class="violet" id="decideBtn">Arbiter: decide</button>
+    <button class="ghost" id="disputeBtn">Owner: dispute</button>
+    <button class="ghost" id="backupBtn">Backup: final decide</button>
+    <button id="withdrawBtn">Settle: refund and burn rest</button>
+    <button class="ghost" id="burnBtn">Burn expired</button>
     <button class="ghost" id="copyBtn">Copy pact link</button>
   </div>
   <p class="status" id="sharedStatus"></p>
@@ -136,6 +145,8 @@ footer a{color:var(--violet)}
   </div>
   <label for="arbiter">Arbiter wallet address</label>
   <input id="arbiter" placeholder="0x…" autocomplete="off" spellcheck="false">
+  <label for="backupArbiter">Backup arbiter wallet address</label>
+  <input id="backupArbiter" placeholder="0x… different from you and the arbiter" autocomplete="off" spellcheck="false">
   <div class="actions">
     <button id="connectBtn">Connect wallet</button>
     <button class="violet" id="createBtn" disabled>Create pact</button>
@@ -153,18 +164,22 @@ footer a{color:var(--violet)}
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
-const CONTRACT = "0x34981ee548CbD442029BF1e3AA4474Aa85b87931";
+const CONTRACT = "0x2D7501c4C12C95Ac2689173cd8AF1f95299ea1Fe";
 const CHAIN_ID = 10143, CHAIN_HEX = "0x279f";
 const RPC = "https://testnet-rpc.monad.xyz";
 const ABI = [
-  "function createPact(bytes32 goalHash, uint64 deadline, address arbiter) payable returns (uint256)",
-  "function verify(uint256 id)", "function reject(uint256 id)",
+  "function createPact(bytes32 goalHash, uint64 deadline, address arbiter, address backupArbiter) payable returns (uint256)",
+  "function submitEvidence(uint256 id, bytes32 evidenceHash, string evidenceUri)",
+  "function decide(uint256 id, uint8 refundPercent, bytes32 evidenceHash)",
+  "function dispute(uint256 id)",
+  "function backupDecide(uint256 id, uint8 refundPercent, bytes32 evidenceHash)",
   "function withdraw(uint256 id)", "function burn(uint256 id)",
-  "function getPact(uint256 id) view returns (address owner, address arbiter, bytes32 goalHash, uint256 stake, uint64 deadline, uint8 state)",
+  "function getPact(uint256 id) view returns (tuple(address owner, address arbiter, address backupArbiter, bytes32 goalHash, bytes32 evidenceHash, string evidenceUri, uint256 stake, uint64 deadline, uint64 decidedAt, uint64 disputedAt, uint8 refundPercent, bool finalDecision, uint8 state))",
   "function nextId() view returns (uint256)",
-  "event PactCreated(uint256 indexed id, address indexed owner, address indexed arbiter, bytes32 goalHash, uint256 stake, uint64 deadline)"
+  "event PactCreated(uint256 indexed id, address indexed owner, address indexed arbiter, address backupArbiter, bytes32 goalHash, uint256 stake, uint64 deadline)"
 ];
-const STATES = ["None","Active","Verified","Rejected","Withdrawn","Burned"];
+const STATES = ["None","Active","Decided","Disputed","Settled","Burned"];
+let sharedEvidenceHash = null;
 const $ = id => document.getElementById(id);
 let signer = null, account = null;
 const params = new URLSearchParams(location.search);
@@ -184,6 +199,10 @@ async function loadShared() {
     $("sharedState").textContent = STATES[Number(p.state)] || p.state;
     $("sharedOwner").textContent = p.owner.slice(0,6) + "…" + p.owner.slice(-4);
     $("sharedArbiter").textContent = p.arbiter.slice(0,6) + "…" + p.arbiter.slice(-4);
+    $("sharedBackup").textContent = p.backupArbiter.slice(0,6) + "…" + p.backupArbiter.slice(-4);
+    $("sharedRefund").textContent = Number(p.state) >= 2 ? Number(p.refundPercent) + "%" + (p.finalDecision ? " final" : "") : "Not decided";
+    sharedEvidenceHash = p.evidenceHash;
+    $("sharedEvidence").textContent = p.evidenceUri || "None submitted yet";
     const deadline = Number(p.deadline) * 1000;
     const tick = () => {
       const left = deadline - Date.now();
@@ -250,17 +269,19 @@ $("createBtn").onclick = async () => {
   try {
     if (!signer) await connect();
     const goal = $("goal").value.trim();
-    const stake = $("stake").value, days = Number($("days").value), arbiter = $("arbiter").value.trim();
+    const stake = $("stake").value, days = Number($("days").value), arbiter = $("arbiter").value.trim(), backup = $("backupArbiter").value.trim();
     if (!goal) throw new Error("Write your goal first.");
     if (!ethers.isAddress(arbiter)) throw new Error("Arbiter must be a valid wallet address.");
-    if (arbiter.toLowerCase() === account.toLowerCase()) throw new Error("Arbiter cannot be you. Pick someone you trust.");
+    if (!ethers.isAddress(backup)) throw new Error("Backup arbiter must be a valid wallet address.");
+    if (arbiter.toLowerCase() === account.toLowerCase() || backup.toLowerCase() === account.toLowerCase()) throw new Error("Arbiters cannot be you. Pick people you trust.");
+    if (arbiter.toLowerCase() === backup.toLowerCase()) throw new Error("Backup arbiter must differ from the arbiter.");
     if (!(Number(stake) > 0 && Number(stake) <= 1)) throw new Error("Stake must be above 0 and at most 1 MON.");
     if (!(days >= 1 && days <= 365)) throw new Error("Deadline must be 1 to 365 days.");
     const deadline = Math.floor(Date.now()/1000) + days * 86400;
     const goalHash = ethers.keccak256(ethers.toUtf8Bytes(goal));
     const c = new ethers.Contract(CONTRACT, ABI, signer);
     $("status").textContent = "Confirm in your wallet…";
-    const tx = await c.createPact(goalHash, deadline, arbiter, { value: ethers.parseEther(stake) });
+    const tx = await c.createPact(goalHash, deadline, arbiter, backup, { value: ethers.parseEther(stake) });
     $("status").textContent = "Locking stake…";
     const receipt = await tx.wait();
     let id = null;
@@ -272,19 +293,31 @@ $("createBtn").onclick = async () => {
   } catch (e) { $("status").textContent = e.shortMessage || e.message; }
 };
 
-async function act(method) {
+async function act(method, args) {
   try {
     if (!signer) await connect();
     const c = new ethers.Contract(CONTRACT, ABI, signer);
     $("sharedStatus").textContent = "Confirm in your wallet…";
-    const tx = await c[method](BigInt(sharedId));
+    const tx = await c[method](BigInt(sharedId), ...(args || []));
     await tx.wait();
     $("sharedStatus").textContent = "Done. Reloading pact state…";
     setTimeout(() => location.reload(), 1200);
   } catch (e) { $("sharedStatus").textContent = e.shortMessage || e.message; }
 }
-$("verifyBtn").onclick = () => act("verify");
-$("rejectBtn").onclick = () => act("reject");
+$("evidenceBtn").onclick = () => {
+  const uri = $("evidenceUri").value.trim();
+  if (!uri) { $("sharedStatus").textContent = "Paste your evidence link first."; return; }
+  act("submitEvidence", [ethers.keccak256(ethers.toUtf8Bytes(uri)), uri]);
+};
+const verdictArgs = () => {
+  const pct = Number($("refundPct").value);
+  if (!(pct >= 0 && pct <= 100)) throw new Error("Refund percent must be 0 to 100.");
+  if (!sharedEvidenceHash || /^0x0+$/.test(sharedEvidenceHash)) throw new Error("No evidence on chain yet. Owner must submit evidence first.");
+  return [pct, sharedEvidenceHash];
+};
+$("decideBtn").onclick = () => { try { act("decide", verdictArgs()); } catch (e) { $("sharedStatus").textContent = e.message; } };
+$("backupBtn").onclick = () => { try { act("backupDecide", verdictArgs()); } catch (e) { $("sharedStatus").textContent = e.message; } };
+$("disputeBtn").onclick = () => act("dispute");
 $("withdrawBtn").onclick = () => act("withdraw");
 $("burnBtn").onclick = () => act("burn");
 $("copyBtn").onclick = async () => {
