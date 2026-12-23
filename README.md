@@ -8,8 +8,7 @@ Stake behind your word.
 
 Pact is an on chain commitment app on Monad testnet. Stake testnet MON behind a personal goal, name an arbiter and a backup arbiter, submit evidence, and share the public pact page. The arbiter sets a refund percent against your evidence. You earn that share back, the rest burns. If the arbiter is silent or unfair, the backup arbiter gives the final word.
 
-Live app: https://pact-haidee.vercel.app
-Mirror: https://pact-haidee.pages.dev
+Live app: https://pact-haidee.pages.dev
 
 Contract v2 on Monad testnet, chain 10143: `0x2D7501c4C12C95Ac2689173cd8AF1f95299ea1Fe`
 
@@ -20,7 +19,7 @@ The v1 contract `0x34981ee548CbD442029BF1e3AA4474Aa85b87931` stays on chain as h
 
 ## Status
 
-Testnet MVP v2, live at both links above. The Cloudflare Pages mirror exists because the Vercel route failed to load on HAIDEE phone network while the page itself was live, so use the mirror if the main link stalls.
+Testnet MVP v2, live on Cloudflare Pages at the link above. Cloudflare is the single home for the frontend.
 
 Genesis v2 pact 1 is Active with 0.01 test MON staked, deadline Dec 30, 2026, evidence pinned on chain, read back from chain with a live countdown on the landing page.
 
