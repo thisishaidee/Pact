@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pact. Stake behind your word.</title>
+<meta name="description" content="Stake testnet MON behind a goal. Your arbiter verifies. You earn it back, or it burns.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FBF8F4;--ink:#16121F;--violet:#836EF9;--deep:#2A1B5E;--line:#E4DDF2;--muted:#6B6480;--card:#FFFFFF}
+*{box-sizing:border-box;margin:0}
+body{font-family:Satoshi,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#E7E0FF 0,transparent 60%),var(--ivory);color:var(--ink);font-weight:300;line-height:1.55}
+main{max-width:760px;margin:0 auto;padding:28px 20px 72px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:30px;letter-spacing:.18em;font-weight:300}
+.logo b{color:var(--violet);font-weight:500}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--muted);background:#fff}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.02;font-weight:300;margin:64px 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--violet)}
+.sub{font-size:19px;color:var(--muted);max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:44px 0}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step span{color:var(--violet);font-size:13px;letter-spacing:.14em}
+.step h3{font-weight:500;margin:8px 0 6px;font-size:18px}
+.step p{color:var(--muted);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;margin:22px 0;box-shadow:0 24px 60px rgba(42,27,94,.07)}
+.card h2{font-weight:300;font-size:30px;margin-bottom:6px}
+.card .hint{color:var(--muted);margin-bottom:20px}
+label{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 7px}
+input,textarea{width:100%;font:inherit;font-weight:300;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#FCFAFF;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--violet);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button{font:inherit;font-weight:500;border:0;border-radius:999px;padding:15px 26px;cursor:pointer;background:var(--deep);color:#fff;margin-top:24px}
+button.ghost{background:#fff;color:var(--deep);border:1px solid var(--line)}
+button.violet{background:var(--violet)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.status{margin-top:16px;color:var(--muted);font-size:15px;word-break:break-all}
+.status a{color:var(--violet)}
+.pact{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(160deg,#fff,#F3EFFF)}
+.pact .goal{font-size:26px;font-weight:400;line-height:1.25}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;font-size:15px}
+.meta div span{display:block;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.count{font-size:34px;font-weight:300;color:var(--deep)}
+footer{color:var(--muted);font-size:14px;margin-top:44px}
+footer a{color:var(--violet)}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.card{padding:22px}h1{margin-top:44px}}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <div class="logo">PACT<b>.</b></div>
+  <div class="pill">Monad testnet · stake cap 1 MON</div>
+</nav>
+
+<h1>Stake behind<br>your <em>word.</em></h1>
+<p class="sub">Lock testnet MON behind a goal. A person you trust verifies the outcome. Succeed and you earn it back. Fail and it burns, in public.</p>
+
+<div class="steps">
+  <div class="step"><span>01</span><h3>Make the pact</h3><p>Goal, deadline, stake, and one arbiter who is not you.</p></div>
+  <div class="step"><span>02</span><h3>Share the page</h3><p>Your pact gets a public link with a live countdown.</p></div>
+  <div class="step"><span>03</span><h3>Earn or burn</h3><p>Verified means withdraw. Rejected or expired means burn.</p></div>
+</div>
+
+<section class="card" id="sharedCard" hidden>
+  <h2>Shared pact</h2>
+  <p class="hint">This commitment is public. The clock is running.</p>
+  <div class="pact">
+    <div class="goal" id="sharedGoal"></div>
+    <div class="meta">
+      <div><span>Stake</span><b id="sharedStake"></b></div>
+      <div><span>State</span><b id="sharedState"></b></div>
+      <div><span>Owner</span><span id="sharedOwner" style="text-transform:none;letter-spacing:0"></span></div>
+      <div><span>Arbiter</span><span id="sharedArbiter" style="text-transform:none;letter-spacing:0"></span></div>
+    </div>
+    <div style="margin-top:18px"><span style="color:var(--muted);font-size:12px;letter-spacing:.1em">TIME LEFT</span><div class="count" id="countdown">…</div></div>
+  </div>
+  <div class="actions">
+    <button class="violet" id="verifyBtn">Arbiter: verify</button>
+    <button class="ghost" id="rejectBtn">Arbiter: reject</button>
+    <button id="withdrawBtn">Owner: withdraw</button>
+    <button class="ghost" id="burnBtn">Burn</button>
+    <button class="ghost" id="copyBtn">Copy pact link</button>
+  </div>
+  <p class="status" id="sharedStatus"></p>
+</section>
+
+<section class="card">
+  <h2>Create a pact</h2>
+  <p class="hint">Testnet only. Test MON has no value. Your goal text stays in the share link, only its hash goes on chain.</p>
+  <label for="goal">Goal</label>
+  <textarea id="goal" rows="2" maxlength="180" placeholder="Ship my portfolio update by Friday"></textarea>
+  <div class="row">
+    <div><label for="stake">Stake in MON, max 1</label><input id="stake" type="number" min="0.001" max="1" step="0.001" value="0.05"></div>
+    <div><label for="days">Deadline in days</label><input id="days" type="number" min="1" max="365" step="1" value="7"></div>
+  </div>
+  <label for="arbiter">Arbiter wallet address</label>
+  <input id="arbiter" placeholder="0x…" autocomplete="off" spellcheck="false">
+  <div class="actions">
+    <button id="connectBtn">Connect wallet</button>
+    <button class="violet" id="createBtn" disabled>Create pact</button>
+  </div>
+  <p class="status" id="status">Contract live on Monad testnet. Connect a wallet to begin.</p>
+</section>
+
+<footer>
+  Pact is a testnet MVP. No admin key, no upgrade proxy, arbiter can never take funds.
+  Contract <a id="contractLink" target="_blank" rel="noopener"></a> ·
+  Need test MON? <a href="https://faucet.monad.xyz" target="_blank" rel="noopener">Official faucet</a> ·
+  Built by <a href="https://justhaidee.vercel.app" target="_blank" rel="noopener">HAIDEE</a>
+</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const CONTRACT = "0x34981ee548CbD442029BF1e3AA4474Aa85b87931";
+const CHAIN_ID = 10143, CHAIN_HEX = "0x279f";
+const RPC = "https://testnet-rpc.monad.xyz";
+const ABI = [
+  "function createPact(bytes32 goalHash, uint64 deadline, address arbiter) payable returns (uint256)",
+  "function verify(uint256 id)", "function reject(uint256 id)",
+  "function withdraw(uint256 id)", "function burn(uint256 id)",
+  "function getPact(uint256 id) view returns (address owner, address arbiter, bytes32 goalHash, uint256 stake, uint64 deadline, uint8 state)",
+  "event PactCreated(uint256 indexed id, address indexed owner, address indexed arbiter, bytes32 goalHash, uint256 stake, uint64 deadline)"
+];
+const STATES = ["None","Active","Verified","Rejected","Withdrawn","Burned"];
+const $ = id => document.getElementById(id);
+let signer = null, account = null;
+const params = new URLSearchParams(location.search);
+const sharedId = params.get("id"), sharedGoal = params.get("goal") || "A public commitment";
+$("contractLink").textContent = CONTRACT.slice(0,6) + "…" + CONTRACT.slice(-4);
+$("contractLink").href = "https://testnet.monadexplorer.com/address/" + CONTRACT;
+
+async function loadShared() {
+  if (!sharedId) return;
+  $("sharedCard").hidden = false;
+  $("sharedGoal").textContent = sharedGoal;
+  try {
+    const provider = new ethers.JsonRpcProvider(RPC, CHAIN_ID);
+    const c = new ethers.Contract(CONTRACT, ABI, provider);
+    const p = await c.getPact(BigInt(sharedId));
+    $("sharedStake").textContent = ethers.formatEther(p.stake) + " MON";
+    $("sharedState").textContent = STATES[Number(p.state)] || p.state;
+    $("sharedOwner").textContent = p.owner.slice(0,6) + "…" + p.owner.slice(-4);
+    $("sharedArbiter").textContent = p.arbiter.slice(0,6) + "…" + p.arbiter.slice(-4);
+    const deadline = Number(p.deadline) * 1000;
+    const tick = () => {
+      const left = deadline - Date.now();
+      if (left <= 0) { $("countdown").textContent = "Deadline passed"; return; }
+      const d = Math.floor(left/864e5), h = Math.floor(left/36e5)%24, m = Math.floor(left/6e4)%60, s = Math.floor(left/1e3)%60;
+      $("countdown").textContent = d + "d " + h + "h " + m + "m " + s + "s";
+    };
+    tick(); setInterval(tick, 1000);
+  } catch (e) { $("sharedStatus").textContent = "Could not load this pact from chain. Check the link."; }
+}
+loadShared();
+
+async function connect() {
+  if (!window.ethereum) { $("status").textContent = "No wallet found. Open this page in a wallet browser or install a wallet."; return null; }
+  const provider = new ethers.BrowserProvider(window.ethereum);
+  try {
+    await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: CHAIN_HEX }] });
+  } catch (e) {
+    if (e.code === 4902) {
+      await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{
+        chainId: CHAIN_HEX, chainName: "Monad Testnet",
+        nativeCurrency: { name: "MON", symbol: "MON", decimals: 18 },
+        rpcUrls: [RPC], blockExplorerUrls: ["https://testnet.monadexplorer.com"]
+      }]});
+    } else throw e;
+  }
+  signer = await provider.getSigner();
+  account = await signer.getAddress();
+  $("connectBtn").textContent = account.slice(0,6) + "…" + account.slice(-4);
+  $("createBtn").disabled = false;
+  $("status").textContent = "Connected on Monad testnet.";
+  return signer;
+}
+$("connectBtn").onclick = () => connect().catch(e => $("status").textContent = e.shortMessage || e.message);
+
+$("createBtn").onclick = async () => {
+  try {
+    if (!signer) await connect();
+    const goal = $("goal").value.trim();
+    const stake = $("stake").value, days = Number($("days").value), arbiter = $("arbiter").value.trim();
+    if (!goal) throw new Error("Write your goal first.");
+    if (!ethers.isAddress(arbiter)) throw new Error("Arbiter must be a valid wallet address.");
+    if (arbiter.toLowerCase() === account.toLowerCase()) throw new Error("Arbiter cannot be you. Pick someone you trust.");
+    if (!(Number(stake) > 0 && Number(stake) <= 1)) throw new Error("Stake must be above 0 and at most 1 MON.");
+    if (!(days >= 1 && days <= 365)) throw new Error("Deadline must be 1 to 365 days.");
+    const deadline = Math.floor(Date.now()/1000) + days * 86400;
+    const goalHash = ethers.keccak256(ethers.toUtf8Bytes(goal));
+    const c = new ethers.Contract(CONTRACT, ABI, signer);
+    $("status").textContent = "Confirm in your wallet…";
+    const tx = await c.createPact(goalHash, deadline, arbiter, { value: ethers.parseEther(stake) });
+    $("status").textContent = "Locking stake…";
+    const receipt = await tx.wait();
+    let id = null;
+    for (const log of receipt.logs) {
+      try { const parsed = c.interface.parseLog(log); if (parsed && parsed.name === "PactCreated") id = parsed.args.id.toString(); } catch (_) {}
+    }
+    const link = location.origin + location.pathname + "?id=" + id + "&goal=" + encodeURIComponent(goal);
+    $("status").innerHTML = "Pact live. Share it: <a href='" + link + "'>" + link + "</a>";
+  } catch (e) { $("status").textContent = e.shortMessage || e.message; }
+};
+
+async function act(method) {
+  try {
+    if (!signer) await connect();
+    const c = new ethers.Contract(CONTRACT, ABI, signer);
+    $("sharedStatus").textContent = "Confirm in your wallet…";
+    const tx = await c[method](BigInt(sharedId));
+    await tx.wait();
+    $("sharedStatus").textContent = "Done. Reloading pact state…";
+    setTimeout(() => location.reload(), 1200);
+  } catch (e) { $("sharedStatus").textContent = e.shortMessage || e.message; }
+}
+$("verifyBtn").onclick = () => act("verify");
+$("rejectBtn").onclick = () => act("reject");
+$("withdrawBtn").onclick = () => act("withdraw");
+$("burnBtn").onclick = () => act("burn");
+$("copyBtn").onclick = async () => {
+  await navigator.clipboard.writeText(location.href);
+  $("copyBtn").textContent = "Copied";
+  setTimeout(() => $("copyBtn").textContent = "Copy pact link", 1600);
+};
+</script>
+</body>
+</html>
