@@ -11,6 +11,18 @@ Contract on Monad testnet, chain 10143: `0x34981ee548CbD442029BF1e3AA4474Aa85b87
 
 Genesis pact transaction: `0x47c916728015a92c274c5a83bf8cba24bcfea2780fce85ccc16caaf2ecca4a67`
 
+## Status
+
+Testnet MVP, live at both links above. The Vercel address is the main home. The Cloudflare Pages mirror exists because the Vercel route failed to load on HAIDEE phone network while the page itself was live, so use the mirror if the main link stalls.
+
+Contract deployed on Monad testnet. Genesis pact 1 is Active with 0.01 test MON staked, deadline Dec 30, 2026, read back from chain with a live countdown on the landing page.
+
+Proof so far: 13 of 13 Hardhat money path tests pass, covering create, verify and withdraw, arbiter cannot steal, owner cannot withdraw early, reject and expiry burn, double withdraw blocked, and reentrancy paid exactly once. CI is green on GitHub Actions.
+
+A full mockup board covers 11 screens: 7 landing sections from hero to FAQ and footer, then 4 app screens for create, public pact, arbiter review and result. The live page currently carries the landing sections and the app on one scroll page. Separating the 4 app screens clean is the next build step.
+
+Honest limit: no real wallet signature has been tested yet. Wallet connect, Monad chain switch, create, verify and withdraw still need a live run with HAIDEE wallet on his phone. That test is pending his return. Until it passes, call this a tested contract with a live frontend, not a proven end to end product.
+
 ## Testnet warning
 
 This is a testnet MVP. Test MON has no value. Stake is capped at 1 MON in the contract. Do not deploy this to mainnet or stake real funds without an independent review and a capped public test period. The burn mechanic means a bug can destroy funds permanently.
