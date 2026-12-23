@@ -5,6 +5,7 @@ Stake behind your word.
 Pact is an on chain commitment app on Monad testnet. Stake testnet MON behind a personal goal, name an arbiter you trust, and share the public pact page. If the arbiter verifies success, you withdraw your stake. If the arbiter rejects, or the deadline plus a three day grace window passes with no verification, anyone can burn the stake to the dead address.
 
 Live app: https://pact-haidee.vercel.app
+Mirror: https://pact-haidee.pages.dev
 
 Contract on Monad testnet, chain 10143: `0x34981ee548CbD442029BF1e3AA4474Aa85b87931`
 
