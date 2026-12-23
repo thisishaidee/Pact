@@ -6,8 +6,8 @@
 <title>Pact. Stake behind your word.</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Pact%20two%20triangles%20hourglass%20logo%22%3E%0A%20%20%3Ctitle%3EPact%3C%2Ftitle%3E%0A%20%20%3Cpath%20fill%3D%22%235B45C9%22%20d%3D%22M16%206h40L36%2030%2026%2014Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%235B45C9%22%20d%3D%22M16%206l12%2024-12%208Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%235B45C9%22%20d%3D%22M16%2040h32L16%2058Z%22%2F%3E%0A%3C%2Fsvg%3E">
 <meta name="description" content="Stake testnet MON behind a goal. Your arbiter verifies. You earn it back, or it burns.">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#FAF9FF;--ink:#16121F;--violet:#836EF9;--deep:#2A1B5E;--line:#E4DDF2;--muted:#6B6480;--wine:#2A1B5E;--rose:#836EF9;--blush:#E4DDFB;--card:#FFFFFF}
 *{box-sizing:border-box;margin:0}
@@ -200,6 +200,96 @@ body{background:radial-gradient(900px 640px at 92% 18%,rgba(255,255,255,.42),tra
 .tabs{width:fit-content;max-width:calc(100% - 32px);margin:28px auto 0;padding:10px 18px;background:rgba(255,255,255,.68);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:999px;box-shadow:0 18px 44px rgba(42,27,94,.16)}
 footer{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.85);border-radius:24px;padding:24px;box-shadow:0 20px 50px rgba(42,27,94,.16)}
 @media(max-width:640px){body{background:radial-gradient(620px 520px at 96% 34%,rgba(255,255,255,.36),transparent 60%),linear-gradient(158deg,#ffffff 0%,#e9e0ff 24%,#c4b0ff 48%,#8a68ff 72%,#4b2bc4 100%);background-attachment:fixed}.hero{background:linear-gradient(158deg,rgba(255,255,255,.97) 0%,rgba(233,224,255,.90) 30%,rgba(183,156,255,.78) 56%,rgba(122,90,248,.90) 80%,rgba(61,29,189,.96) 100%)}.land{padding:4px 18px 34px;border-radius:28px}}
+
+/* Approved full mockup implementation */
+body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#17113a;font-weight:300}
+main{padding:0}
+main>nav:first-child{width:min(1320px,100%);padding:28px 48px 0}
+.logo{font-size:21px;font-weight:500;letter-spacing:0;color:#17113a;gap:9px}.logo svg{width:26px;height:26px}
+.topnav{display:flex;gap:54px;align-items:center}.topnav a{color:#6b6f96;text-decoration:none;font-size:15px}
+.createbtn{background:#2a1b5e;color:#fff!important;padding:13px 24px;border-radius:999px;font-weight:500}
+body.on-landing .tabs{display:none}
+.hero{background:#fff;padding:74px 48px 0;overflow:visible}
+.heroCopy{text-align:center;max-width:900px;margin:0 auto}
+.hero h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(64px,7.2vw,104px);line-height:.98;letter-spacing:-.01em;color:#17113a;margin:0 0 26px}
+.hero h1 em{font-style:italic;color:#6c55e8}
+.hero .sub{margin:0 auto;font-size:19px;color:#777ba3;max-width:680px}
+.hero .cta{justify-content:center;margin-top:34px}
+.hero .cta a{border-radius:999px;padding:16px 30px;background:#6c55e8;box-shadow:none;font-weight:500}
+.hero .cta a.ghost{background:#fff;border:1px solid #ddd3ff;color:#2a1b5e}
+.band{position:relative;max-width:1320px;height:560px;margin:54px auto 0;border-radius:38px;overflow:hidden;background:linear-gradient(115deg,#e9e2ff 0%,#c9b8ff 38%,#9a7fff 68%,#f6cdb8 100%)}
+.band .phone{position:absolute;left:50%;transform:translateX(-50%);top:64px;width:360px;height:720px;margin:0;border:10px solid #17113a;border-radius:50px;padding:28px 26px;background:#fff;box-shadow:0 36px 80px rgba(42,27,94,.28);display:flex;flex-direction:column}
+.band .phone:before{width:96px;height:24px;background:#17113a;margin:-14px auto 30px}
+.band .plogo{flex-direction:row;justify-content:flex-start;font-size:19px;font-weight:500;gap:8px}.band .plogo svg{width:24px;height:24px}
+.band .phone h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:42px;text-align:left;margin-top:34px}
+.band .pgoal{text-align:left}
+.stakebox{background:#f4f0ff;border-radius:22px;padding:20px;margin-top:26px;display:flex;justify-content:space-between;align-items:center}
+.stakebox span{display:block;color:#777ba3;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.stakebox b{font-size:30px;font-weight:500}
+.float{position:absolute;width:270px;padding:18px 20px;display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:20px;box-shadow:0 22px 50px rgba(42,27,94,.18);backdrop-filter:blur(12px)}
+.float .chip{width:42px;height:42px;border-radius:50%;background:#efeaff;color:#6c55e8;display:flex;align-items:center;justify-content:center;flex:none;font-style:normal}
+.float span{font-size:16px;font-weight:500;color:#17113a;display:block}.float b{font-size:13px;color:#777ba3;font-weight:300}
+.f-count{left:7%;top:150px}.f-ev{left:11%;bottom:74px}.f-verified{right:7%;top:130px}.f-arb{right:11%;bottom:92px}
+.land{width:min(1320px,calc(100% - 96px));background:#fff;border:0;box-shadow:none;backdrop-filter:none;padding:0;margin:0 auto}
+.section{padding:118px 0 0}.kicker{color:#6c55e8;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 22px}
+h2.big{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(46px,5vw,72px);line-height:1.02;letter-spacing:-.01em}
+.lead{color:#777ba3;font-size:18px;max-width:560px;margin-top:20px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px}
+.clean{background:#fff;border:1px solid #eee9fb;border-radius:26px;padding:34px;min-height:250px;box-shadow:0 18px 44px rgba(42,27,94,.06)}
+.clean .chip{width:42px;height:42px;border-radius:50%;background:#efeaff;color:#6c55e8;display:flex;align-items:center;justify-content:center;font-style:normal;margin-bottom:26px}
+.clean h3{font-size:21px;font-weight:500;margin-bottom:12px}.clean p{color:#777ba3;font-size:16px;max-width:300px}
+.proofcard{background:#f7f4ff;border:1px solid #eee9fb;border-radius:32px;padding:44px;margin-top:58px;box-shadow:0 18px 44px rgba(42,27,94,.06)}
+.proofhead{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.proofhead h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:42px}
+.proofgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:42px}
+.proofgrid span{display:block;color:#777ba3;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.proofgrid b{font-size:24px;font-weight:500}
+.progress{height:10px;background:#e4dcff;border-radius:99px;margin-top:40px;overflow:hidden}.progress i{display:block;height:100%;width:62%;background:#6c55e8;border-radius:99px}
+.bento{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;margin-top:58px}
+.bento .clean{min-height:220px}
+.faq{margin-top:54px;border-top:1px solid #eee9fb}
+.faq details{background:#fff;border:0;border-bottom:1px solid #eee9fb;border-radius:0;padding:26px 2px;margin:0;box-shadow:none}
+.faq summary{font-weight:500;font-size:18px;list-style:none}.faq p{color:#777ba3;margin-top:10px;max-width:680px}
+.finalcta{margin:110px 0 0;border-radius:38px;padding:92px 30px;text-align:center;background:linear-gradient(115deg,#e9e2ff,#b79cff 55%,#f6cdb8)}
+.finalcta h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(48px,6vw,78px)}
+.finalcta a{display:inline-block;margin-top:34px;background:#2a1b5e;color:#fff;text-decoration:none;padding:16px 32px;border-radius:999px;font-weight:500}
+footer{width:min(1320px,calc(100% - 96px));margin:0 auto;background:#fff;border:0;box-shadow:none;backdrop-filter:none;border-radius:0;padding:76px 0 34px;color:#777ba3}
+.footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:54px;border-bottom:1px solid #eee9fb}
+.footgrid .logo{margin-bottom:18px}.footgrid p{max-width:340px}
+.footgrid h4{color:#17113a;font-weight:500;margin-bottom:18px;font-size:16px}
+.footgrid a{display:block;color:#777ba3;text-decoration:none;margin:12px 0}
+.footbottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:28px;font-size:14px}
+@media(max-width:900px){.topnav{gap:14px}.topnav a:not(.createbtn){display:none}.cards3{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.proofgrid{grid-template-columns:1fr 1fr}.float{display:none}.f-count,.f-verified{display:flex;width:220px}.f-count{left:14px;top:18px;width:200px}.f-verified{display:none}}
+@media(max-width:640px){main>nav:first-child{padding:22px 22px 0}.hero{padding:52px 22px 0}.hero h1{font-size:62px}.hero .sub{font-size:17px}.band{height:500px;border-radius:30px;margin-top:42px}.band .phone{width:300px;top:54px}.land{width:calc(100% - 44px)}.section{padding-top:84px}.clean{padding:28px;min-height:0}.proofcard{padding:30px 24px}.proofgrid{grid-template-columns:1fr 1fr}.footgrid{grid-template-columns:1fr;gap:34px}footer{width:calc(100% - 44px)}}
+
+/* Dark theme */
+.themebtn{border:1px solid #ddd3ff;background:#fff;color:#2a1b5e;border-radius:999px;width:44px;height:44px;padding:0;margin:0;font-size:18px;display:inline-flex;align-items:center;justify-content:center}
+html[data-theme="dark"] body{background:#0d0819;color:#f5f1ff}
+html[data-theme="dark"] .logo,html[data-theme="dark"] .hero h1,html[data-theme="dark"] h2.big,html[data-theme="dark"] .clean h3,html[data-theme="dark"] .proofhead h3,html[data-theme="dark"] .proofgrid b,html[data-theme="dark"] .faq summary,html[data-theme="dark"] .footgrid h4{color:#fff}
+html[data-theme="dark"] .hero,html[data-theme="dark"] .land,html[data-theme="dark"] footer{background:#0d0819}
+html[data-theme="dark"] .hero h1 em{color:#b79cff}
+html[data-theme="dark"] .sub,html[data-theme="dark"] .lead,html[data-theme="dark"] .clean p,html[data-theme="dark"] .faq p,html[data-theme="dark"] footer,html[data-theme="dark"] .footgrid a,html[data-theme="dark"] .topnav a{color:#b9b0d9}
+html[data-theme="dark"] .createbtn{background:#fff;color:#17113a!important}
+html[data-theme="dark"] .themebtn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+html[data-theme="dark"] .hero .cta a.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22);color:#fff}
+html[data-theme="dark"] .band{background:linear-gradient(115deg,#2a1b5e 0%,#5b3df0 45%,#836ef9 72%,#b5654d 100%)}
+html[data-theme="dark"] .band .phone{background:#17102b;color:#fff;border-color:#05030d}
+html[data-theme="dark"] .band .phone h3,html[data-theme="dark"] .band .plogo,html[data-theme="dark"] .prowline b{color:#fff}
+html[data-theme="dark"] .stakebox{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .stakebox b{color:#fff}
+html[data-theme="dark"] .prowline{border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .float,html[data-theme="dark"] .clean,html[data-theme="dark"] .proofcard{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+html[data-theme="dark"] .float span{color:#fff}html[data-theme="dark"] .float b{color:#b9b0d9}
+html[data-theme="dark"] .clean .chip,html[data-theme="dark"] .float .chip{background:rgba(183,156,255,.18);color:#cdbfff}
+html[data-theme="dark"] .faq,html[data-theme="dark"] .faq details,html[data-theme="dark"] .footgrid{border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .faq details{background:transparent;box-shadow:none}
+html[data-theme="dark"] .finalcta{background:linear-gradient(115deg,#2a1b5e,#6c55e8 58%,#b5654d)}
+html[data-theme="dark"] .finalcta h2{color:#fff}
+html[data-theme="dark"] .finalcta a{background:#fff;color:#17113a}
+html[data-theme="dark"] .card,html[data-theme="dark"] .pact,html[data-theme="dark"] .tabs{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#f5f1ff;box-shadow:none}
+html[data-theme="dark"] input,html[data-theme="dark"] textarea{background:#17102b;border-color:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dark"] .tabs a{color:#b9b0d9}html[data-theme="dark"] .tabs a.on{color:#fff}
+html[data-theme="dark"] button.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.22)}
 </style>
 </head>
 <body>
@@ -211,73 +301,71 @@ footer{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border:1px so
   <path fill="#5B45C9" d="M16 6l12 24-12 8Z"/>
   <path fill="#5B45C9" d="M16 40h32L16 58Z"/>
 </svg><span>Pact</span></div>
-  <div class="pill">Monad testnet · stake cap 1 MON</div>
+  <div class="topnav"><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><button class="themebtn" id="themeBtn" type="button" aria-label="Toggle dark theme">◐</button><a class="createbtn" href="#/create">Create pact</a></div>
 </nav>
 <nav class="tabs" aria-label="Pact screens">
 <a href="#/" data-route="landing">Landing</a><a href="#/create" data-route="create">Create</a><a href="#/public" data-route="public">Public pact</a><a href="#/arbiter" data-route="arbiter">Arbiter</a><a href="#/result" data-route="result">Result</a>
 </nav>
 <div class="screen" id="screen-landing" data-screen="landing">
-<section class="hero"><div class="heroGrid"><div class="heroCopy">
-<div class="heromark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/><path fill="#5B45C9" d="M16 6l12 24-12 8Z"/><path fill="#5B45C9" d="M16 40h32L16 58Z"/></svg></div>
-<h1>Stake behind<br><em>your word</em></h1>
-<p class="sub">Lock testnet MON behind a goal.<br>Evidence decides your refund share.</p>
-<div class="cta"><a href="#/create">Create your pact</a><a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">See live genesis pact &nbsp;→</a></div></div>
-<div class="stage">
-<div class="float f-verified"><i class="chip">✓</i><div><span>Verified result</span><b>Settled on chain ✓</b></div></div>
-<div class="float f-count"><i class="chip">◷</i><div style="flex:1"><span>Time left</span><b id="heroCountdown">Reading chain…</b><div class="bar"><i></i></div></div></div>
-<div class="float f-arb"><i class="chip">⬡</i><div><span>Arbiter plus backup</span><b>Neutral review</b></div></div>
-<div class="phone"><div class="plogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="phoneBlend" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1B5E"/><stop offset="1" stop-color="#836EF9"/></linearGradient></defs><path fill="url(#phoneBlend)" d="M16 6h40L36 30 26 14Z"/><path fill="url(#phoneBlend)" d="M16 6l12 24-12 8Z"/><path fill="url(#phoneBlend)" d="M16 40h32L16 58Z"/></svg><span>Pact</span></div>
-<h3>Genesis pact</h3><p class="pgoal">Pact v2 genesis commitment</p>
+<section class="hero"><div class="heroCopy">
+<h1>Stake behind<br><em>your word.</em></h1>
+<p class="sub">Lock testnet MON behind a goal. Evidence decides your refund share.</p>
+<div class="cta"><a href="#/create">Create your pact</a><a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">See live genesis pact</a></div></div>
+<div class="band">
+<div class="float f-count"><i class="chip">◷</i><div><span>Time left</span><b id="heroCountdown">Reading chain…</b></div></div>
+<div class="float f-ev"><i class="chip">♡</i><div><span>Evidence pinned</span><b>Hash locked on chain</b></div></div>
+<div class="phone"><div class="plogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/><path fill="#5B45C9" d="M16 6l12 24-12 8Z"/><path fill="#5B45C9" d="M16 40h32L16 58Z"/></svg><span>Pact</span></div>
+<h3>Genesis pact</h3><p class="pgoal">Stake behind your word</p>
+<div class="stakebox"><div><span>Stake</span><b id="heroStake">Reading chain…</b></div><b class="statepill" id="heroState">…</b></div>
 <div class="prows">
-<div class="prowline"><i class="ric">◎</i><span class="rlab">Stake</span><b id="heroStake">Reading chain…</b></div>
-<div class="prowline"><i class="ric">✦</i><span class="rlab">State</span><b class="statepill" id="heroState">…</b></div>
-<div class="prowline"><i class="ric">▦</i><span class="rlab">Deadline</span><b id="heroDeadline">…</b></div>
-<div class="prowline"><i class="ric">⌘</i><span class="rlab">Evidence pinned</span><b>✓</b></div>
-</div>
-<a class="pcta" href="#/create">Create your pact</a>
-</div>
-<div class="float f-ev"><i class="chip">⌘</i><div><span>Evidence pinned</span><b>Verified on chain</b></div></div>
+<div class="prowline"><span class="rlab">Deadline</span><b id="heroDeadline">…</b></div>
+<div class="prowline"><span class="rlab">Evidence</span><b>Pinned</b></div>
+<div class="prowline"><span class="rlab">Arbiter</span><b>Ready</b></div>
+<div class="prowline"><span class="rlab">Backup</span><b>Ready</b></div>
 </div></div>
-</section>
-<div class="land">
-<p class="kicker center">The problem</p><h2 class="big center">Goals fail when nothing<br>is at stake.</h2>
-<p class="lead center">A promise to yourself costs nothing to break. Pact puts a public stake, a deadline and a judge behind your word, so quitting has a price everyone can see.</p>
-<div class="bento">
-<article><i class="chip">◎</i><h3>Public stake</h3><p>Your commitment gets a shareable page with countdown, stake and state read from chain.</p><div class="big">1 MON</div><p>Maximum testnet stake, capped in contract.</p></article>
-<article><i class="chip">◐</i><h3>Partial refund</h3><p>Not all or nothing. Arbiter sets 0 to 100 percent against evidence.</p><div class="big">0 to 100%</div><p>Remainder burns.</p></article>
-<article class="wide"><i class="chip">⬡</i><h3>No one can take your stake</h3><p>No admin key, no upgrade proxy. Arbiters can never receive funds. Backup arbiter, evidence bound verdicts and a dispute window protect you from silence and unfair calls.</p></article>
-</div>
-<section class="chapter"><p class="kicker">How it works</p><h2 class="big">Simple steps.<br>One public clock.</h2>
-<div class="steps">
-<div class="step"><h3>Make the pact</h3><p>Goal, deadline, stake, an arbiter and a backup arbiter. Neither can be you.</p></div>
-<div class="step"><h3>Submit evidence</h3><p>Pin your proof link on chain before the deadline. No evidence, no verdict.</p></div>
-<div class="step"><h3>Earn your share</h3><p>Arbiter sets a refund percent. Dispute to the backup if unfair. The rest burns.</p></div>
+<div class="float f-verified"><i class="chip">✓</i><div><span>Verified result</span><b>Refund share settled</b></div></div>
+<div class="float f-arb"><i class="chip">●</i><div><span>Arbiter plus backup</span><b>Two sets of eyes</b></div></div>
 </div></section>
-<section class="proof" aria-label="Live proof">
-<div class="tag">Live on Monad testnet · proof, not a mockup</div>
-<h2>Genesis pact: Pact v2 genesis commitment</h2>
-<p>Read straight from the contract when this page loads. If the chain says it, this card shows it.</p>
-<div class="meta">
-<div><span>Stake locked</span><b id="proofStake">Reading chain…</b></div>
-<div><span>State</span><b id="proofState">Reading chain…</b></div>
+<div class="land">
+<section class="section"><p class="kicker">The problem</p><h2 class="big">Promises are easy.<br>Keeping them is hard.</h2>
+<p class="lead">A goal with nothing at stake is easy to abandon. Pact puts a small stake behind the promise.</p>
+<div class="cards3">
+<article class="clean"><i class="chip">◷</i><h3>No cost to quit</h3><p>You promise, life gets busy, and nothing happens.</p></article>
+<article class="clean"><i class="chip">♡</i><h3>No proof either way</h3><p>Screenshots and stories can be argued forever.</p></article>
+<article class="clean"><i class="chip">●</i><h3>No clear ending</h3><p>The goal fades with no moment of truth.</p></article>
+</div></section>
+<section class="section center" id="how"><p class="kicker">How it works</p><h2 class="big">Stake. Prove. Settle.</h2>
+<p class="lead">Three calm steps. The contract holds the stake, the evidence decides the ending.</p>
+<div class="cards3" style="text-align:left">
+<article class="clean"><i class="chip">●</i><h3>Stake</h3><p>Lock testnet MON behind a goal and a deadline. Pick an arbiter and a backup.</p></article>
+<article class="clean"><i class="chip">♡</i><h3>Prove</h3><p>Pin your evidence before the deadline. No evidence means no verdict.</p></article>
+<article class="clean"><i class="chip">✓</i><h3>Settle</h3><p>The arbiter sets your refund share. The rest burns in the same transaction.</p></article>
+</div></section>
+<section class="section" id="proof"><p class="kicker">Live proof</p><h2 class="big">One real pact, on chain now.</h2>
+<div class="proofcard"><div class="proofhead"><h3>Genesis pact</h3><span class="statepill" id="proofState">Reading chain…</span></div>
+<div class="proofgrid">
+<div><span>Stake</span><b id="proofStake">Reading chain…</b></div>
 <div><span>Deadline</span><b id="proofDeadline">Reading chain…</b></div>
-<div><span>Pacts created</span><b id="proofCount">Reading chain…</b></div>
-</div>
-<div style="margin-top:18px"><span style="color:#CFC4FF;font-size:12px;letter-spacing:.1em">TIME LEFT</span><div class="count" id="proofCountdown">…</div></div>
-<div class="cta"><a href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">Open genesis pact</a></div>
-</section>
-<p class="kicker">Safety</p><h2 class="big">Testnet only.<br>Built to be checked.</h2>
-<div class="safety">
-<div><h3>Testnet only</h3><p>Test MON has no value and stake is capped at 1 MON in the contract. Never stake real funds here.</p></div>
-<div><h3>Checked in public</h3><p>20 of 20 money path tests pass. Contract, tests and limits are open in the repo.</p></div>
-</div>
-<section class="card"><h2>Ready to stake your word?</h2><p class="hint">Create a pact in one wallet confirmation. Testnet MON only, capped at 1 MON.</p><div class="cta"><a href="#/create">Create your pact</a><a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">Watch the genesis pact</a></div></section>
-<p class="kicker">Questions</p><div class="faq">
-<details><summary>Can the arbiter steal my stake?</summary><p>No. No contract function pays an arbiter. They only set your refund percent against your evidence.</p></details>
-<details><summary>What if the arbiter goes silent or judges unfair?</summary><p>The backup arbiter covers silence after the deadline and gives the final word if you dispute within 2 days.</p></details>
-<details><summary>Is this real money?</summary><p>No. Monad testnet only. Test MON has no value and stake is capped at 1 MON.</p></details>
-<details><summary>What happens if I fail?</summary><p>Your refund share returns to you. The rest burns to the dead address, in public.</p></details>
-</div>
+<div><span>Evidence</span><b>Pinned</b></div>
+<div><span>Time left</span><b id="proofCountdown">…</b></div>
+</div><div class="progress"><i></i></div>
+<p style="margin-top:24px;color:#777ba3">Pacts created: <b id="proofCount">Reading chain…</b> · <a href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public" style="color:#6c55e8">Open genesis pact</a></p>
+</div></section>
+<section class="section" id="safety"><p class="kicker">Safety</p><h2 class="big">Built so funds cannot wander.</h2>
+<div class="bento">
+<article class="clean"><i class="chip">●</i><h3>Backup arbiter</h3><p>If the first arbiter goes silent, the backup decides. Dispute a verdict and the backup has the final word.</p></article>
+<article class="clean"><i class="chip">♡</i><h3>Evidence first</h3><p>No pinned evidence, no verdict. Ever.</p></article>
+<article class="clean"><i class="chip">✓</i><h3>Partial refund</h3><p>Close but not complete? The arbiter can return part of the stake. The rest burns.</p></article>
+<article class="clean"><i class="chip">♡</i><h3>Arbiters never hold funds</h3><p>Arbiters can only judge. They can never receive the stake, and there is no admin key.</p></article>
+</div></section>
+<section class="section" id="faq"><p class="kicker">FAQ</p><h2 class="big">Questions, answered plainly.</h2>
+<div class="faq">
+<details><summary>Is this real money?</summary><p>No. Pact runs on Monad testnet with test MON only. Test MON has no value and stake is capped at 1 MON.</p></details>
+<details><summary>What happens if I miss my goal?</summary><p>The arbiter sets your refund share against your evidence. The rest burns.</p></details>
+<details><summary>Who decides if I did it?</summary><p>Your arbiter, from pinned evidence. A backup covers silence and disputes.</p></details>
+<details><summary>Can the arbiter take my stake?</summary><p>Never. Arbiters judge only. Funds go back to you or burn.</p></details>
+</div></section>
+<section class="finalcta"><h2>Your word, with weight.</h2><a href="#/create">Create your pact</a></section>
 </div>
 </div>
 <div class="screen" id="screen-public" data-screen="public" hidden>
@@ -346,19 +434,16 @@ footer{background:rgba(255,255,255,.72);backdrop-filter:blur(16px);border:1px so
 
 </div>
 <footer>
-  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <title>Pact</title>
-  <path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/>
-  <path fill="#5B45C9" d="M16 6l12 24-12 8Z"/>
-  <path fill="#5B45C9" d="M16 40h32L16 58Z"/>
-</svg><span>Pact</span></div>
-  Pact is a testnet MVP. No admin key, no upgrade proxy, arbiter can never take funds.
-  Contract <a id="contractLink" target="_blank" rel="noopener"></a> ·
-  Need test MON? <a href="https://faucet.monad.xyz" target="_blank" rel="noopener">Official faucet</a> ·
-  Built by <a href="https://justhaidee.vercel.app" target="_blank" rel="noopener">HAIDEE</a>
+<div class="footgrid">
+<div><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/><path fill="#5B45C9" d="M16 6l12 24-12 8Z"/><path fill="#5B45C9" d="M16 40h32L16 58Z"/></svg><span>Pact</span></div><p>Stake behind your word. A public commitment, judged from evidence, settled on chain.</p></div>
+<div><h4>Product</h4><a href="#how">How it works</a><a href="#proof">Proof</a><a href="#faq">FAQ</a><a href="#/create">Create pact</a></div>
+<div><h4>Resources</h4><a href="https://github.com/thisishaidee/Pact" target="_blank" rel="noopener">GitHub</a><a id="contractLink" target="_blank" rel="noopener">Contract</a><a href="https://testnet.monadexplorer.com" target="_blank" rel="noopener">Monad testnet</a><a href="https://faucet.monad.xyz" target="_blank" rel="noopener">Test MON faucet</a></div>
+</div>
+<div class="footbottom"><span>Testnet only. Test MON has no value. Never stake real funds here.</span><span>© 2026 Pact. Built by <a href="https://justhaidee.vercel.app" target="_blank" rel="noopener" style="display:inline;margin:0">HAIDEE</a></span></div>
 </footer>
 </main>
 
+<script>try{var t=localStorage.getItem("pact-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
 const CONTRACT = "0x2D7501c4C12C95Ac2689173cd8AF1f95299ea1Fe";
@@ -381,7 +466,7 @@ const $ = id => document.getElementById(id);
 let signer = null, account = null;
 const params = new URLSearchParams(location.search);
 const sharedId = params.get("id"), sharedGoal = params.get("goal") || "A public commitment";
-$("contractLink").textContent = CONTRACT.slice(0,6) + "…" + CONTRACT.slice(-4);
+$("contractLink").textContent = "Contract " + CONTRACT.slice(0,6) + "…" + CONTRACT.slice(-4);
 $("contractLink").href = "https://testnet.monadexplorer.com/address/" + CONTRACT;
 
 async function loadShared() {
@@ -542,14 +627,20 @@ $("copyBtn").onclick = async () => {
   setTimeout(() => $("copyBtn").textContent = "Copy pact link", 1600);
 };
 function route(){
+  const raw=location.hash.replace("#","").replace("/","");
+  if(["how","proof","safety","faq"].includes(raw)){document.querySelectorAll(".screen").forEach(el=>el.hidden=el.dataset.screen!=="landing");document.body.classList.add("on-landing");const t=document.getElementById(raw);if(t)t.scrollIntoView({behavior:"smooth"});return;}
   const name=(location.hash.replace("#/","")||"landing").split("?")[0];
   const valid=["landing","create","public","arbiter","result"];
   const cur=valid.includes(name)?name:"landing";
   document.querySelectorAll(".screen").forEach(el=>el.hidden=el.dataset.screen!==cur);
-  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.route===cur));
+  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.route===cur));document.body.classList.toggle("on-landing",cur==="landing");
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route); route();
+const themeBtn=document.getElementById("themeBtn");
+function paintTheme(){themeBtn.textContent=document.documentElement.dataset.theme==="dark"?"○":"◐";}
+themeBtn.onclick=()=>{const next=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("pact-theme",next);}catch(e){}paintTheme();};
+paintTheme();
 </script>
 </body>
 </html>

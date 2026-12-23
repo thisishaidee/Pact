@@ -29,7 +29,7 @@ Honest limit: no real wallet signature has been tested yet by HAIDEE on his phon
 
 ## Screens
 
-Approved balanced landing: white to Monad purple gradient, exact two triangles logo with colour blend only, phone frame with orb, orbit and premium glass floating cards for verified result, time left, arbiter plus backup and evidence, then bento, how it works, safety, live proof and FAQ. Thin type, no dashes, no numbering on landing.
+Approved full landing: white base, Instrument Serif headline with Inter body, gradient band with phone cropped half and clean floating cards, problem, how it works, live proof, safety bento, FAQ, gradient call to action and a full footer with Product and Resources links. Light and dark theme toggle in the nav, choice saved on the device. Dark theme is deep purple black with white serif, glass cards and a stronger violet band. Exact two triangles logo, colour blend only. No dashes, no numbering on landing.
 
 Four separate app screens by hash route: `#/create` create pact, `#/public` public pact with countdown and evidence submission, `#/arbiter` arbiter and backup verdict plus dispute, `#/result` settlement refund and burn. Share links open the public screen.
 
