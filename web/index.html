@@ -43,9 +43,24 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;font-size:15px}
 .meta div span{display:block;color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .count{font-size:34px;font-weight:300;color:var(--deep)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.cta a{text-decoration:none;border-radius:999px;padding:15px 26px;font-weight:500;background:var(--deep);color:#fff}
+.cta a.ghost{background:#fff;color:var(--deep);border:1px solid var(--line)}
+.proof{background:linear-gradient(160deg,var(--deep),#46308F);color:#fff;border-radius:26px;padding:28px;margin:8px 0 22px}
+.proof .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#CFC4FF}
+.proof h2{font-weight:300;font-size:30px;margin:10px 0 6px}
+.proof p{color:#E3DCFF;max-width:540px}
+.proof .meta div span{color:#B9ACF2}
+.proof .count{color:#fff}
+.proof a{color:#fff}
+.safety{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.safety div{background:#FFF8E8;border:1px solid #F0DFB2;border-radius:20px;padding:20px}
+.safety h3{font-weight:500;font-size:17px;margin-bottom:6px}
+.safety p{color:var(--muted);font-size:15px}
+html{scroll-behavior:smooth}
 footer{color:var(--muted);font-size:14px;margin-top:44px}
 footer a{color:var(--violet)}
-@media(max-width:640px){.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.card{padding:22px}h1{margin-top:44px}}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.safety{grid-template-columns:1fr}.card,.proof{padding:22px}h1{margin-top:40px;font-size:44px}.sub{font-size:17px}.pill{display:none}}
 </style>
 </head>
 <body>
@@ -57,11 +72,34 @@ footer a{color:var(--violet)}
 
 <h1>Stake behind<br>your <em>word.</em></h1>
 <p class="sub">Lock testnet MON behind a goal. A person you trust verifies the outcome. Succeed and you earn it back. Fail and it burns, in public.</p>
+<div class="cta">
+  <a href="#app">Create your pact</a>
+  <a class="ghost" href="?id=1&goal=Pact%20genesis%20commitment">See the live genesis pact</a>
+</div>
 
 <div class="steps">
   <div class="step"><span>01</span><h3>Make the pact</h3><p>Goal, deadline, stake, and one arbiter who is not you.</p></div>
   <div class="step"><span>02</span><h3>Share the page</h3><p>Your pact gets a public link with a live countdown.</p></div>
   <div class="step"><span>03</span><h3>Earn or burn</h3><p>Verified means withdraw. Rejected or expired means burn.</p></div>
+</div>
+
+<section class="proof" aria-label="Live proof">
+  <div class="tag">Live on Monad testnet · proof, not a mockup</div>
+  <h2>Genesis pact: Pact genesis commitment</h2>
+  <p>Read straight from the contract when this page loads. If the chain says it, this card shows it.</p>
+  <div class="meta">
+    <div><span>Stake locked</span><b id="proofStake">Reading chain…</b></div>
+    <div><span>State</span><b id="proofState">Reading chain…</b></div>
+    <div><span>Deadline</span><b id="proofDeadline">Reading chain…</b></div>
+    <div><span>Pacts created</span><b id="proofCount">Reading chain…</b></div>
+  </div>
+  <div style="margin-top:18px"><span style="color:#B9ACF2;font-size:12px;letter-spacing:.1em">TIME LEFT</span><div class="count" id="proofCountdown">…</div></div>
+  <div class="cta"><a href="?id=1&goal=Pact%20genesis%20commitment">Open genesis pact</a></div>
+</section>
+
+<div class="safety">
+  <div><h3>Testnet only</h3><p>Test MON has no value and stake is capped at 1 MON in the contract. Never stake real funds here.</p></div>
+  <div><h3>Built to be checked</h3><p>No admin key, no upgrade proxy. The arbiter can verify or reject, but can never take your stake.</p></div>
 </div>
 
 <section class="card" id="sharedCard" hidden>
@@ -87,7 +125,7 @@ footer a{color:var(--violet)}
   <p class="status" id="sharedStatus"></p>
 </section>
 
-<section class="card">
+<section class="card" id="app">
   <h2>Create a pact</h2>
   <p class="hint">Testnet only. Test MON has no value. Your goal text stays in the share link, only its hash goes on chain.</p>
   <label for="goal">Goal</label>
@@ -123,6 +161,7 @@ const ABI = [
   "function verify(uint256 id)", "function reject(uint256 id)",
   "function withdraw(uint256 id)", "function burn(uint256 id)",
   "function getPact(uint256 id) view returns (address owner, address arbiter, bytes32 goalHash, uint256 stake, uint64 deadline, uint8 state)",
+  "function nextId() view returns (uint256)",
   "event PactCreated(uint256 indexed id, address indexed owner, address indexed arbiter, bytes32 goalHash, uint256 stake, uint64 deadline)"
 ];
 const STATES = ["None","Active","Verified","Rejected","Withdrawn","Burned"];
@@ -156,6 +195,33 @@ async function loadShared() {
   } catch (e) { $("sharedStatus").textContent = "Could not load this pact from chain. Check the link."; }
 }
 loadShared();
+
+async function loadProof() {
+  try {
+    const provider = new ethers.JsonRpcProvider(RPC, CHAIN_ID);
+    const c = new ethers.Contract(CONTRACT, ABI, provider);
+    const [p, next] = await Promise.all([c.getPact(1n), c.nextId()]);
+    $("proofStake").textContent = ethers.formatEther(p.stake) + " MON";
+    $("proofState").textContent = STATES[Number(p.state)] || p.state;
+    $("proofDeadline").textContent = new Date(Number(p.deadline) * 1000).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    $("proofCount").textContent = (next - 1n).toString();
+    const deadline = Number(p.deadline) * 1000;
+    const tick = () => {
+      const left = deadline - Date.now();
+      if (left <= 0) { $("proofCountdown").textContent = "Deadline passed"; return; }
+      const d = Math.floor(left/864e5), h = Math.floor(left/36e5)%24, m = Math.floor(left/6e4)%60, s = Math.floor(left/1e3)%60;
+      $("proofCountdown").textContent = d + "d " + h + "h " + m + "m " + s + "s";
+    };
+    tick(); setInterval(tick, 1000);
+  } catch (e) {
+    $("proofStake").textContent = "Chain read failed";
+    $("proofState").textContent = "Try reload";
+    $("proofDeadline").textContent = "—";
+    $("proofCount").textContent = "—";
+    $("proofCountdown").textContent = "—";
+  }
+}
+loadProof();
 
 async function connect() {
   if (!window.ethereum) { $("status").textContent = "No wallet found. Open this page in a wallet browser or install a wallet."; return null; }
