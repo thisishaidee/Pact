@@ -1,8 +1,8 @@
 # Pact
 
-<p align="center"><img src="assets/logo.svg" alt="Pact P hourglass logo" width="96"></p>
+<p align="center"><img src="assets/logo.svg" alt="Pact two triangles hourglass logo" width="96"></p>
 
-<p align="center"><strong>PACT.</strong> Geometric P with hourglass negative space: time running, coin at risk.</p>
+<p align="center"><strong>PACT.</strong> Two triangles, one hourglass stem: time running, stake at risk.</p>
 
 Stake behind your word.
 
