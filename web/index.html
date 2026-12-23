@@ -60,6 +60,19 @@ button:disabled{opacity:.45;cursor:not-allowed}
 html{scroll-behavior:smooth}
 footer{color:var(--muted);font-size:14px;margin-top:44px}
 footer a{color:var(--violet)}
+.screen[hidden]{display:none}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:18px 0 4px;scrollbar-width:none}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px}
+.tabs a.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.kicker{color:var(--violet);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin:56px 0 10px}
+h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:18px;max-width:580px;margin-top:14px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:500}
+.faq p{color:var(--muted);margin-top:8px}
+.screenhead{margin:44px 0 8px}
+.screenhead h2{font-size:clamp(36px,8vw,56px);font-weight:300;line-height:1.05}
+
 @media(max-width:640px){.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}.safety{grid-template-columns:1fr}.card,.proof{padding:22px}h1{margin-top:40px;font-size:44px}.sub{font-size:17px}.pill{display:none}}
 </style>
 </head>
@@ -69,20 +82,31 @@ footer a{color:var(--violet)}
   <div class="logo">PACT<b>.</b></div>
   <div class="pill">Monad testnet · stake cap 1 MON</div>
 </nav>
+<nav class="tabs" aria-label="Pact screens">
+<a href="#/" data-route="landing">Landing</a><a href="#/create" data-route="create">1 Create</a><a href="#/public" data-route="public">2 Public pact</a><a href="#/arbiter" data-route="arbiter">3 Arbiter</a><a href="#/result" data-route="result">4 Result</a>
+</nav>
+<div class="screen" id="screen-landing" data-screen="landing">
+<!-- Landing section 1 hero -->
 
 <h1>Stake behind<br>your <em>word.</em></h1>
 <p class="sub">Lock testnet MON behind a goal. Submit evidence, your arbiter sets your refund share, a backup arbiter covers silence or disputes. Earn back your share. The rest burns, in public.</p>
 <div class="cta">
-  <a href="#app">Create your pact</a>
-  <a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment">See the live genesis pact</a>
+  <a href="#/create">Create your pact</a>
+  <a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">See the live genesis pact</a>
 </div>
 
+<!-- Landing section 2 problem -->
+<p class="kicker">The problem</p><h2 class="big">Goals fail when nothing is at stake.</h2>
+<p class="lead">A promise to yourself costs nothing to break. Pact puts a public stake, a deadline and a judge behind your word, so quitting has a price everyone can see.</p>
+<!-- Landing section 3 how it works -->
+<p class="kicker">How it works</p>
 <div class="steps">
   <div class="step"><span>01</span><h3>Make the pact</h3><p>Goal, deadline, stake, an arbiter and a backup arbiter. Neither can be you.</p></div>
   <div class="step"><span>02</span><h3>Submit evidence</h3><p>Pin your proof link on chain before the deadline. No evidence, no verdict.</p></div>
   <div class="step"><span>03</span><h3>Earn your share</h3><p>Arbiter sets a refund percent against your evidence. Dispute to the backup if unfair. The rest burns.</p></div>
 </div>
 
+<!-- Landing section 4 live proof -->
 <section class="proof" aria-label="Live proof">
   <div class="tag">Live on Monad testnet · proof, not a mockup</div>
   <h2>Genesis pact: Pact v2 genesis commitment</h2>
@@ -94,15 +118,29 @@ footer a{color:var(--violet)}
     <div><span>Pacts created</span><b id="proofCount">Reading chain…</b></div>
   </div>
   <div style="margin-top:18px"><span style="color:#B9ACF2;font-size:12px;letter-spacing:.1em">TIME LEFT</span><div class="count" id="proofCountdown">…</div></div>
-  <div class="cta"><a href="?id=1&goal=Pact%20v2%20genesis%20commitment">Open genesis pact</a></div>
+  <div class="cta"><a href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">Open genesis pact</a></div>
 </section>
 
+<!-- Landing section 5 safety -->
+<p class="kicker">Safety</p><h2 class="big">No one can take your stake.</h2>
 <div class="safety">
   <div><h3>Testnet only</h3><p>Test MON has no value and stake is capped at 1 MON in the contract. Never stake real funds here.</p></div>
   <div><h3>Built to be checked</h3><p>No admin key, no upgrade proxy. Arbiters can never take your stake. Backup arbiter, evidence bound verdicts, partial refunds, dispute window.</p></div>
 </div>
 
-<section class="card" id="sharedCard" hidden>
+<!-- Landing section 6 create call -->
+<section class="card"><h2>Ready to stake your word?</h2><p class="hint">Create a pact in one wallet confirmation. Testnet MON only, capped at 1 MON.</p><div class="cta"><a href="#/create">Create your pact</a><a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">Watch the genesis pact</a></div></section>
+<!-- Landing section 7 faq and footer -->
+<p class="kicker">Questions</p><div class="faq">
+<details><summary>Can the arbiter steal my stake?</summary><p>No. No contract function pays an arbiter. They only set your refund percent against your evidence.</p></details>
+<details><summary>What if the arbiter goes silent or judges unfair?</summary><p>The backup arbiter covers silence after the deadline and gives the final word if you dispute within 2 days.</p></details>
+<details><summary>Is this real money?</summary><p>No. Monad testnet only. Test MON has no value and stake is capped at 1 MON.</p></details>
+<details><summary>What happens if I fail?</summary><p>Your refund share returns to you. The rest burns to the dead address, in public.</p></details>
+</div>
+</div>
+<div class="screen" id="screen-public" data-screen="public" hidden>
+<div class="screenhead"><p class="kicker">App screen 2 · Public pact</p><h2>The clock is running.</h2></div>
+<section class="card" id="sharedCard">
   <h2>Shared pact</h2>
   <p class="hint">This commitment is public. The clock is running.</p>
   <div class="pact">
@@ -120,20 +158,30 @@ footer a{color:var(--violet)}
   </div>
   <label for="evidenceUri">Evidence link, owner submits before deadline</label>
   <input id="evidenceUri" placeholder="https://…" autocomplete="off" spellcheck="false">
-  <label for="refundPct">Refund percent, arbiter verdict 0 to 100</label>
-  <input id="refundPct" type="number" min="0" max="100" step="1" value="100">
   <div class="actions">
     <button class="violet" id="evidenceBtn">Owner: submit evidence</button>
-    <button class="violet" id="decideBtn">Arbiter: decide</button>
-    <button class="ghost" id="disputeBtn">Owner: dispute</button>
-    <button class="ghost" id="backupBtn">Backup: final decide</button>
-    <button id="withdrawBtn">Settle: refund and burn rest</button>
-    <button class="ghost" id="burnBtn">Burn expired</button>
+    <a href="#/arbiter"><button class="ghost" type="button">Go to arbiter screen</button></a>
     <button class="ghost" id="copyBtn">Copy pact link</button>
   </div>
   <p class="status" id="sharedStatus"></p>
 </section>
 
+</div>
+<div class="screen" id="screen-arbiter" data-screen="arbiter" hidden>
+<div class="screenhead"><p class="kicker">App screen 3 · Arbiter</p><h2>Judge the evidence.</h2><p class="lead">Verdict is bound to the evidence hash on chain. Set the refund share. You can never receive the stake.</p></div>
+<section class="card"><h2>Arbiter verdict</h2><p class="hint" id="arbiterHint">Open a pact link first, then decide here.</p>
+<div class="pact"><div class="goal" data-goal></div><div class="meta"><div><span>State</span><b data-state>—</b></div><div><span>Evidence</span><span data-evidence style="text-transform:none;letter-spacing:0">—</span></div></div></div>
+<label for="refundPct">Refund percent, 0 to 100</label><input id="refundPct" type="number" min="0" max="100" step="1" value="100">
+<div class="actions"><button class="violet" id="decideBtn">Arbiter: decide</button><button class="ghost" id="backupBtn">Backup: final decide</button><button class="ghost" id="disputeBtn">Owner: dispute</button></div>
+<p class="status" id="arbiterStatus"></p></section></div>
+<div class="screen" id="screen-result" data-screen="result" hidden>
+<div class="screenhead"><p class="kicker">App screen 4 · Result</p><h2>Earn it back, or it burns.</h2></div>
+<section class="card"><h2>Settlement</h2><p class="hint">Refund share goes to the owner. The remainder burns in the same transaction.</p>
+<div class="pact"><div class="goal" data-goal></div><div class="meta"><div><span>Stake</span><b data-stake>—</b></div><div><span>State</span><b data-state>—</b></div><div><span>Refund percent</span><b data-refund>—</b></div><div><span>Evidence</span><span data-evidence style="text-transform:none;letter-spacing:0">—</span></div></div></div>
+<div class="actions"><button id="withdrawBtn">Settle: refund and burn rest</button><button class="ghost" id="burnBtn">Burn expired</button><a href="#/create"><button class="ghost" type="button">Create another pact</button></a></div>
+<p class="status" id="resultStatus"></p></section></div>
+<div class="screen" id="screen-create" data-screen="create" hidden>
+<div class="screenhead"><p class="kicker">App screen 1 · Create</p><h2>Stake behind your word.</h2></div>
 <section class="card" id="app">
   <h2>Create a pact</h2>
   <p class="hint">Testnet only. Test MON has no value. Your goal text stays in the share link, only its hash goes on chain.</p>
@@ -154,6 +202,7 @@ footer a{color:var(--violet)}
   <p class="status" id="status">Contract live on Monad testnet. Connect a wallet to begin.</p>
 </section>
 
+</div>
 <footer>
   Pact is a testnet MVP. No admin key, no upgrade proxy, arbiter can never take funds.
   Contract <a id="contractLink" target="_blank" rel="noopener"></a> ·
@@ -189,7 +238,7 @@ $("contractLink").href = "https://testnet.monadexplorer.com/address/" + CONTRACT
 
 async function loadShared() {
   if (!sharedId) return;
-  $("sharedCard").hidden = false;
+  
   $("sharedGoal").textContent = sharedGoal;
   try {
     const provider = new ethers.JsonRpcProvider(RPC, CHAIN_ID);
@@ -203,6 +252,11 @@ async function loadShared() {
     $("sharedRefund").textContent = Number(p.state) >= 2 ? Number(p.refundPercent) + "%" + (p.finalDecision ? " final" : "") : "Not decided";
     sharedEvidenceHash = p.evidenceHash;
     $("sharedEvidence").textContent = p.evidenceUri || "None submitted yet";
+    document.querySelectorAll("[data-goal]").forEach(e=>e.textContent=sharedGoal);
+    document.querySelectorAll("[data-state]").forEach(e=>e.textContent=STATES[Number(p.state)]||p.state);
+    document.querySelectorAll("[data-stake]").forEach(e=>e.textContent=ethers.formatEther(p.stake)+" MON");
+    document.querySelectorAll("[data-refund]").forEach(e=>e.textContent=$("sharedRefund").textContent);
+    document.querySelectorAll("[data-evidence]").forEach(e=>e.textContent=p.evidenceUri||"None submitted yet");
     const deadline = Number(p.deadline) * 1000;
     const tick = () => {
       const left = deadline - Date.now();
@@ -288,7 +342,7 @@ $("createBtn").onclick = async () => {
     for (const log of receipt.logs) {
       try { const parsed = c.interface.parseLog(log); if (parsed && parsed.name === "PactCreated") id = parsed.args.id.toString(); } catch (_) {}
     }
-    const link = location.origin + location.pathname + "?id=" + id + "&goal=" + encodeURIComponent(goal);
+    const link = location.origin + location.pathname + "?id=" + id + "&goal=" + encodeURIComponent(goal) + "#/public";
     $("status").innerHTML = "Pact live. Share it: <a href='" + link + "'>" + link + "</a>";
   } catch (e) { $("status").textContent = e.shortMessage || e.message; }
 };
@@ -297,12 +351,12 @@ async function act(method, args) {
   try {
     if (!signer) await connect();
     const c = new ethers.Contract(CONTRACT, ABI, signer);
-    $("sharedStatus").textContent = "Confirm in your wallet…";
+    document.querySelectorAll("#sharedStatus,#arbiterStatus,#resultStatus").forEach(e=>e.textContent="Confirm in your wallet…");
     const tx = await c[method](BigInt(sharedId), ...(args || []));
     await tx.wait();
-    $("sharedStatus").textContent = "Done. Reloading pact state…";
+    document.querySelectorAll("#sharedStatus,#arbiterStatus,#resultStatus").forEach(e=>e.textContent="Done. Reloading pact state…");
     setTimeout(() => location.reload(), 1200);
-  } catch (e) { $("sharedStatus").textContent = e.shortMessage || e.message; }
+  } catch (e) { document.querySelectorAll("#sharedStatus,#arbiterStatus,#resultStatus").forEach(el=>el.textContent=e.shortMessage||e.message); }
 }
 $("evidenceBtn").onclick = () => {
   const uri = $("evidenceUri").value.trim();
@@ -325,6 +379,15 @@ $("copyBtn").onclick = async () => {
   $("copyBtn").textContent = "Copied";
   setTimeout(() => $("copyBtn").textContent = "Copy pact link", 1600);
 };
+function route(){
+  const name=(location.hash.replace("#/","")||"landing").split("?")[0];
+  const valid=["landing","create","public","arbiter","result"];
+  const cur=valid.includes(name)?name:"landing";
+  document.querySelectorAll(".screen").forEach(el=>el.hidden=el.dataset.screen!==cur);
+  document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.route===cur));
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route); route();
 </script>
 </body>
 </html>

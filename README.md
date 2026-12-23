@@ -24,6 +24,12 @@ Proof so far: 20 of 20 Hardhat money path tests pass, covering distinct backup a
 
 Honest limit: no real wallet signature has been tested yet by HAIDEE on his phone. Until that passes, call this a tested contract with a live frontend, not a proven end to end product.
 
+## Screens
+
+Standard landing page with 7 sections: hero, problem, how it works, live genesis proof, safety, create call, FAQ and footer.
+
+Four separate app screens by hash route: `#/create` create pact, `#/public` public pact with countdown and evidence submission, `#/arbiter` arbiter and backup verdict plus dispute, `#/result` settlement refund and burn. Share links open the public screen.
+
 ## Arbiter trust design
 
 V1 had one weak point: a single arbiter could go silent or judge unfair, and the outcome was binary. V2 fixes that three ways.
