@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pact two triangles hourglass logo">
   <title>Pact</title>
-  <path fill="#4A0E18" d="M16 6h40L36 30 26 14Z"/>
-  <path fill="#4A0E18" d="M16 6l12 24-12 8Z"/>
-  <path fill="#4A0E18" d="M16 40h32L16 58Z"/>
+  <path fill="#2A1B5E" d="M16 6h40L36 30 26 14Z"/>
+  <path fill="#2A1B5E" d="M16 6l12 24-12 8Z"/>
+  <path fill="#2A1B5E" d="M16 40h32L16 58Z"/>
 </svg>
