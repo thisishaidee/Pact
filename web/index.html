@@ -130,6 +130,68 @@ h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-sp
 .safety{gap:18px}.safety div{padding:28px;background:rgba(255,255,255,.74)}
 .chapter .step{background:rgba(255,255,255,.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:28px;box-shadow:0 24px 60px rgba(23,10,61,.18)}
 @media(max-width:860px){.hero{padding:42px 20px 28px}.heroGrid{grid-template-columns:1fr;gap:8px}.heroCopy{padding:4px 2px 18px}.stage{min-height:0;padding:26px 0 6px}.stage:before{inset:8px -70px 30px 20px}.stage:after{inset:28px -36px 54px 42px}.float{position:relative;left:auto;right:auto;top:auto;bottom:auto;margin:12px auto;width:min(330px,88vw);max-width:none}.phone{margin:16px auto}.bento article,.safety div,.chapter .step{padding:26px}}
+
+/* Exact balanced mockup hero */
+body{background:linear-gradient(105deg,#fff 0%,#FCFAFF 52%,#E7DEFF 100%)}
+main{max-width:none;padding:0 0 72px;display:flex;flex-direction:column}
+main>nav:first-child{order:1;width:min(1320px,100%);margin:0 auto;padding:34px 48px 0;position:relative;z-index:5}
+main>.screen{order:2}main>.tabs{order:3}main>footer{order:4;width:min(760px,calc(100% - 40px))}
+.pill{display:none}
+.logo{font-size:42px;letter-spacing:0;font-weight:300;color:#24165F;gap:14px}.logo svg{width:42px;height:42px}.logo b{display:none}
+.tabs{justify-content:center;padding:34px 20px 0;gap:26px}.tabs a{border:0;background:transparent;border-radius:0;padding:4px 2px;font-size:14px}.tabs a.on{background:transparent;color:#5B45C9;border:0;font-weight:500}
+.hero{border:0;border-radius:0;margin:0;padding:24px 48px 54px;overflow:visible;background:radial-gradient(720px 620px at 88% 38%,rgba(150,124,255,.48),rgba(196,181,255,.20) 48%,transparent 72%),linear-gradient(105deg,#fff 0%,#FCFAFF 54%,#E9E1FF 100%)}
+.hero:before,.hero:after{display:none}
+.heroGrid{max-width:1320px;margin:0 auto;grid-template-columns:minmax(430px,1fr) minmax(560px,1.05fr);gap:20px;align-items:center;min-height:760px}
+.heroCopy{padding:70px 0 40px}.hero .heromark{display:none}
+.hero h1{font-size:clamp(60px,5.6vw,80px);line-height:1.04;letter-spacing:-.035em;color:#15113A;margin:0 0 30px}
+.hero h1 em{color:#5B3DF0}
+.hero .sub{font-size:21px;line-height:1.5;color:#5E6390;max-width:560px}
+.hero .cta{margin-top:42px;gap:18px}
+.hero .cta a{border-radius:15px;padding:18px 30px;font-size:17px;background:linear-gradient(135deg,#6D4DF2,#3D1DBD);box-shadow:0 16px 34px rgba(82,51,201,.28)}
+.hero .cta a.ghost{background:rgba(255,255,255,.72);border:1px solid #CFC4FF;color:#24165F;box-shadow:none}
+.stage{min-height:780px;height:780px}
+.stage:before{inset:6px -90px 20px 90px;background:radial-gradient(circle at 64% 42%,rgba(255,255,255,.38) 0 18%,rgba(196,181,255,.78) 34%,rgba(131,110,249,.52) 58%,rgba(196,181,255,.12) 78%,transparent 82%);filter:none}
+.stage:after{inset:52px -58px 58px 34px;border-color:rgba(131,110,249,.34);transform:rotate(-18deg)}
+.phone{width:372px;height:742px;margin:18px auto 0;border:11px solid #111;border-radius:54px;padding:34px 30px 30px;background:linear-gradient(180deg,#F4F0FF,#fff 34%);box-shadow:0 42px 90px rgba(42,27,94,.34);display:flex;flex-direction:column}
+.phone:before{width:104px;height:27px;background:#111;margin:-18px auto 42px}
+.phone .plogo{flex-direction:column;justify-content:center;gap:8px;letter-spacing:0;font-size:34px;color:#24165F;font-weight:300}
+.phone .plogo svg{width:72px;height:72px}
+.phone h3{font-size:31px;font-weight:500;text-align:center;color:#17113A;margin-top:34px}
+.phone .pgoal{text-align:center;color:#777BA3;font-size:15px;margin-top:5px}
+.prows{margin-top:34px;border-top:1px solid #E7E1F7}
+.prowline{display:flex;align-items:center;gap:14px;padding:19px 2px;border-bottom:1px solid #E7E1F7;font-size:16px}
+.prowline .ric{width:38px;height:38px;border-radius:50%;background:#F0EAFF;color:#6C55E8;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.prowline .rlab{color:#6B6F96}.prowline b{margin-left:auto;font-weight:500;color:#17113A}
+.statepill{background:#E8F7EE;color:#238A57;border-radius:999px;padding:5px 13px;font-size:14px}
+.phone .pcta{margin-top:auto;background:linear-gradient(135deg,#6D4DF2,#3D1DBD);color:#fff;text-align:center;text-decoration:none;border-radius:15px;padding:17px;font-weight:500;font-size:17px}
+.float{display:flex;align-items:center;gap:16px;width:318px;max-width:none;padding:20px 22px;border-radius:20px;background:rgba(255,255,255,.66);backdrop-filter:blur(18px) saturate(1.3);border:1px solid rgba(255,255,255,.92);box-shadow:0 24px 54px rgba(42,27,94,.18)}
+.float .chip{width:52px;height:52px;border-radius:50%;margin:0;flex:none;font-size:24px;background:linear-gradient(145deg,#EFEAFF,#D9CEFF)}
+.float span{font-size:18px;letter-spacing:0;text-transform:none;color:#17113A;font-weight:500;display:block}
+.float b{font-size:15px;color:#6B6F96;font-weight:300}.float small{display:none}
+.float .bar{height:5px;border-radius:99px;background:#DDD3FF;margin-top:10px;overflow:hidden}.float .bar i{display:block;height:100%;width:72%;background:#6C55E8;border-radius:99px}
+.f-verified{right:-28px;top:92px}.f-count{left:-6px;top:188px}.f-arb{right:-34px;top:382px}.f-ev{left:-22px;bottom:74px}
+.land{width:min(980px,calc(100% - 40px))}
+.screen:not(#screen-landing){width:min(760px,calc(100% - 40px))}
+@media(max-width:980px){.heroGrid{grid-template-columns:1fr;min-height:0}.heroCopy{padding:54px 0 10px}.stage{height:780px;max-width:640px;width:100%;margin:0 auto}}
+@media(max-width:640px){
+ main>nav:first-child{padding:24px 22px 0}.logo{font-size:34px}.logo svg{width:34px;height:34px}
+ .hero{padding:18px 22px 42px}.heroCopy{padding:42px 0 6px}.hero h1{font-size:56px;margin-bottom:24px}.hero .sub{font-size:18px}
+ .hero .cta{gap:12px;margin-top:32px}.hero .cta a{padding:16px 22px;font-size:16px}
+ .stage{height:760px;margin-top:26px}.stage:before{inset:10px -120px 30px 30px}.stage:after{inset:44px -80px 70px 0}
+ .phone{width:min(348px,88vw);height:716px;padding:30px 24px 26px}
+ .float{position:absolute;width:218px;padding:14px 16px;gap:11px;margin:0}.float .chip{width:40px;height:40px;font-size:19px}.float span{font-size:15px}.float b{font-size:13px}
+ .f-verified{right:-4px;top:34px}.f-count{left:-4px;top:150px}.f-arb{right:-4px;top:356px}.f-ev{left:-4px;bottom:52px}
+ .tabs{gap:18px;flex-wrap:wrap}
+}
+
+/* Mockup balance fix */
+.hero{background:transparent}
+.heroGrid{grid-template-columns:minmax(400px,.92fr) minmax(640px,1.08fr)}
+.phone{margin:18px auto 0 26px}
+.float{width:302px}
+.f-verified{right:-6px;top:96px}.f-count{left:-164px;top:196px;width:284px}.f-arb{right:-10px;top:386px}.f-ev{left:-150px;bottom:66px;width:284px}
+@media(max-width:980px){.heroGrid{grid-template-columns:1fr}.phone{margin:18px auto 0}}
+@media(max-width:640px){.float{width:196px;padding:13px 14px}.float span{font-size:14px}.f-verified{right:0;top:6px}.f-count{left:0;top:146px}.f-arb{right:0;top:348px}.f-ev{left:0;bottom:44px}}
 </style>
 </head>
 <body>
@@ -140,7 +202,7 @@ h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-sp
   <path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/>
   <path fill="#5B45C9" d="M16 6l12 24-12 8Z"/>
   <path fill="#5B45C9" d="M16 40h32L16 58Z"/>
-</svg><span>PACT<b>.</b></span></div>
+</svg><span>Pact</span></div>
   <div class="pill">Monad testnet · stake cap 1 MON</div>
 </nav>
 <nav class="tabs" aria-label="Pact screens">
@@ -149,19 +211,24 @@ h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-sp
 <div class="screen" id="screen-landing" data-screen="landing">
 <section class="hero"><div class="heroGrid"><div class="heroCopy">
 <div class="heromark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/><path fill="#5B45C9" d="M16 6l12 24-12 8Z"/><path fill="#5B45C9" d="M16 40h32L16 58Z"/></svg></div>
-<h1>Stake behind<br>your <em>word.</em></h1>
-<p class="sub">Lock testnet MON behind a goal. Submit evidence, your arbiter sets your refund share, a backup arbiter covers silence or disputes. Earn back your share. The rest burns, in public.</p>
-<div class="cta"><a href="#/create">Create your pact</a><a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">See live genesis pact</a></div></div>
+<h1>Stake behind<br><em>your word</em></h1>
+<p class="sub">Lock testnet MON behind a goal.<br>Evidence decides your refund share.</p>
+<div class="cta"><a href="#/create">Create your pact</a><a class="ghost" href="?id=1&goal=Pact%20v2%20genesis%20commitment#/public">See live genesis pact &nbsp;→</a></div></div>
 <div class="stage">
-<div class="float f-verified"><i class="chip">✓</i><span>Verified result</span><b>Settled on chain</b><br><small>Refund share public</small></div>
-<div class="float f-count"><i class="chip">◷</i><span>Time left</span><b id="heroCountdown">Reading chain…</b><br><small>Deadline pressure, public</small></div>
-<div class="float f-arb"><i class="chip">⬡</i><span>Arbiter plus backup</span><b>Neutral review</b><br><small>Silence cannot lock funds</small></div>
-<div class="phone"><div class="plogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/><path fill="#5B45C9" d="M16 6l12 24-12 8Z"/><path fill="#5B45C9" d="M16 40h32L16 58Z"/></svg><span>PACT.</span></div>
-<div class="plabel">Genesis pact · live</div><div class="pstake" id="heroStake">Reading chain…</div>
-<p class="pgoal">Pact v2 genesis commitment</p>
-<div class="prow"><div><span>State</span><b id="heroState">…</b></div><div><span>Deadline</span><b id="heroDeadline">…</b></div><div><span>Pacts created</span><b id="heroCount">…</b></div><div><span>Evidence</span><b>Pinned</b></div></div>
+<div class="float f-verified"><i class="chip">✓</i><div><span>Verified result</span><b>Settled on chain ✓</b></div></div>
+<div class="float f-count"><i class="chip">◷</i><div style="flex:1"><span>Time left</span><b id="heroCountdown">Reading chain…</b><div class="bar"><i></i></div></div></div>
+<div class="float f-arb"><i class="chip">⬡</i><div><span>Arbiter plus backup</span><b>Neutral review</b></div></div>
+<div class="phone"><div class="plogo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="phoneBlend" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1B5E"/><stop offset="1" stop-color="#836EF9"/></linearGradient></defs><path fill="url(#phoneBlend)" d="M16 6h40L36 30 26 14Z"/><path fill="url(#phoneBlend)" d="M16 6l12 24-12 8Z"/><path fill="url(#phoneBlend)" d="M16 40h32L16 58Z"/></svg><span>Pact</span></div>
+<h3>Genesis pact</h3><p class="pgoal">Pact v2 genesis commitment</p>
+<div class="prows">
+<div class="prowline"><i class="ric">◎</i><span class="rlab">Stake</span><b id="heroStake">Reading chain…</b></div>
+<div class="prowline"><i class="ric">✦</i><span class="rlab">State</span><b class="statepill" id="heroState">…</b></div>
+<div class="prowline"><i class="ric">▦</i><span class="rlab">Deadline</span><b id="heroDeadline">…</b></div>
+<div class="prowline"><i class="ric">⌘</i><span class="rlab">Evidence pinned</span><b>✓</b></div>
 </div>
-<div class="float f-ev"><i class="chip">✓</i><span>Evidence pinned</span><b>Verified on chain</b><br><small>Hash pinned before deadline</small></div>
+<a class="pcta" href="#/create">Create your pact</a>
+</div>
+<div class="float f-ev"><i class="chip">⌘</i><div><span>Evidence pinned</span><b>Verified on chain</b></div></div>
 </div></div>
 </section>
 <div class="land">
@@ -276,7 +343,7 @@ h2.big{font-size:clamp(34px,7vw,52px);font-weight:300;line-height:1.08;letter-sp
   <path fill="#5B45C9" d="M16 6h40L36 30 26 14Z"/>
   <path fill="#5B45C9" d="M16 6l12 24-12 8Z"/>
   <path fill="#5B45C9" d="M16 40h32L16 58Z"/>
-</svg><span>PACT<b>.</b></span></div>
+</svg><span>Pact</span></div>
   Pact is a testnet MVP. No admin key, no upgrade proxy, arbiter can never take funds.
   Contract <a id="contractLink" target="_blank" rel="noopener"></a> ·
   Need test MON? <a href="https://faucet.monad.xyz" target="_blank" rel="noopener">Official faucet</a> ·
@@ -360,6 +427,20 @@ async function loadProof() {
     };
     tick(); setInterval(tick, 1000);
   } catch (e) {
+    try {
+      const call = async data => { const r = await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:CONTRACT,data},"latest"]})}); const j = await r.json(); if(!j.result) throw new Error("rpc"); return j.result.slice(2); };
+      const [raw,nextRaw] = await Promise.all([call("0x3c7bc6b7"+"0".repeat(63)+"1"),call("0x61b8ce8c")]);
+      const word = i => BigInt("0x"+raw.slice(i*64,(i+1)*64));
+      const stakeWei = word(7), deadline = Number(word(8))*1000;
+      const mon = (Number(stakeWei)/1e18).toString();
+      $("proofStake").textContent = mon + " MON";
+      $("proofState").textContent = STATES[Number(word(13))] || "Active";
+      $("proofDeadline").textContent = new Date(deadline).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+      $("proofCount").textContent = (BigInt("0x"+nextRaw)-1n).toString();
+      ["Stake","State","Deadline"].forEach(k=>{const a=$("proof"+k),b=$("hero"+k); if(a&&b)b.textContent=a.textContent;});
+      const tick=()=>{const left=deadline-Date.now(); if(left<=0){$("proofCountdown").textContent="Deadline passed";return;} const d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,sec=Math.floor(left/1e3)%60; $("proofCountdown").textContent=d+"d "+h+"h "+m+"m "+sec+"s"; const hc=$("heroCountdown"); if(hc)hc.textContent=$("proofCountdown").textContent;};
+      tick(); setInterval(tick,1000); return;
+    } catch (_) {}
     $("proofStake").textContent = "Chain read failed";
     $("proofState").textContent = "Try reload";
     $("proofDeadline").textContent = "—";
